@@ -151,8 +151,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 .hero-figure { position: relative; }
 .hero-figure .frame {
-  border-radius: var(--r-card); overflow: hidden;
+  border-radius: var(--r-card); overflow: hidden; aspect-ratio: 1 / 1;
   box-shadow: var(--shadow-lift); position: relative;
+}
+.hero-figure .frame img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block;
 }
 .hero-figure .frame::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
@@ -183,11 +186,15 @@ a { color: var(--accent); text-underline-offset: 3px; }
 /* ---------- бенто и карточки ---------- */
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
 .card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--r-card); padding: 28px;
-  box-shadow: var(--shadow); position: relative;
+  background: var(--surface); border: none;
+  border-radius: var(--r-card); padding: 26px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 30px rgba(0, 0, 0, .05);
+  position: relative;
   display: flex; flex-direction: column; gap: 14px;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+:root[data-theme="dark"] .card {
+  border: 1px solid var(--line); box-shadow: none;
 }
 .card[data-accent="warm"] { --card-accent: var(--warm); }
 .card[data-accent="blue"] { --card-accent: var(--accent); }
@@ -232,6 +239,44 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .card-link:hover { text-decoration: underline; }
 .stretch { position: static; }
 .stretch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+/* ---------- карточки-кейсы: минимализм, квадратное фото слева ---------- */
+.card--case {
+  --card-accent: var(--ink);
+  display: grid; grid-template-columns: 132px 1fr;
+  column-gap: 22px; row-gap: 10px; align-items: start; padding: 22px;
+}
+.card--case[data-accent] { --card-accent: var(--ink); }
+.card--case:not(:has(.case-thumb)) { grid-template-columns: 1fr; }
+.card--case:not(:has(.case-thumb)) .tags { grid-area: auto; }
+.card--case .case-thumb {
+  grid-column: 1; grid-row: 1 / span 14; align-self: start;
+  width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover;
+  border-radius: 16px; box-shadow: none;
+}
+.card--case .tags { grid-area: 1 / 2; gap: 4px 10px; }
+.card--case .stretch {
+  position: absolute; inset: 0; z-index: 1;
+  font-size: 0; line-height: 0; color: transparent;
+}
+.card--case .spark-hover { display: none; }
+.card--case:hover { transform: none; }
+.card--case .tags li { border: none; padding: 0; }
+.card--case .tags li + li::before { content: "·"; margin-right: 10px; color: var(--ink-2); opacity: .5; }
+.card--case .tag--pop { background: none; color: var(--ink-2); }
+.card--case h3 { font-size: 1.15rem; }
+.card--case > p { font-size: .95rem; }
+.card--case .metric { margin: 2px 0 0; }
+.card--case .metric b { font-size: 1.7rem; }
+.card--case .specs { margin: 0; padding-top: 0; border-top: none; }
+.card--case .card-link, .card--case .above {
+  color: var(--ink); text-decoration: underline;
+  text-underline-offset: 4px; text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.card--case .card-link:hover, .card--case .above:hover {
+  text-decoration-color: var(--ink);
+}
 
 /* ---------- навыки ---------- */
 .bento--skills .card { grid-column: span 6; }
@@ -297,6 +342,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .hero-figure { max-width: 420px; }
   .bento .card, .bento--skills .card { grid-column: span 12; }
+  .card--case { grid-template-columns: 96px 1fr; column-gap: 16px; }
   .about-grid { grid-template-columns: 1fr; }
   .about-grid .avatar-frame { max-width: 300px; }
   .section { padding-block: 64px; }
