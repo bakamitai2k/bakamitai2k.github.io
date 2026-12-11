@@ -1,0 +1,265 @@
+/* ============================================================
+   Портфолио — ручная вёрстка, без фреймворков.
+   Палитра: тёплая бумага + чернила + терракотовый акцент.
+   Тёмная тема включается автоматически (prefers-color-scheme).
+   ============================================================ */
+
+:root {
+  --paper: #f7f3ec;
+  --paper-soft: #efe9df;
+  --ink: #211d18;
+  --ink-soft: #575046;
+  --accent: #c4501f;
+  --accent-ink: #a33f14;
+  --line: #d8d0c2;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap: 68rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17140f;
+    --paper-soft: #201c15;
+    --ink: #ece5d8;
+    --ink-soft: #a89f8f;
+    --accent: #e8763d;
+    --accent-ink: #f08a52;
+    --line: #3a342a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- ссылка-пропуск для клавиатуры ---------- */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- шапка ---------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+
+.site-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 500;
+  padding-block: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible { color: var(--ink); }
+.site-nav a.is-active {
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- hero ---------- */
+.hero { padding-block: 5.5rem 4.5rem; }
+
+.hero-kicker {
+  font-weight: 600;
+  color: var(--accent-ink);
+  margin: 0 0 1.2rem;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.4rem;
+  max-width: 22ch;
+}
+
+.accent { color: var(--accent); }
+
+.hero-lead {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin: 0 0 2.2rem;
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--ink);
+}
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover, .btn-solid:focus-visible { background: var(--accent-ink); border-color: var(--accent-ink); }
+.btn-ghost { color: var(--ink); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- секции ---------- */
+.section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
+
+.section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 600;
+  margin: 0 0 1.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.sec-num {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.section-note { color: var(--ink-soft); margin-top: -0.8rem; }
+
+.prose { max-width: 62ch; }
+.prose p { margin: 0 0 1rem; }
+
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+/* ---------- проекты ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.4rem;
+  margin-top: 1.8rem;
+}
+
+.project {
+  background: var(--paper-soft);
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.project h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  margin: 0;
+}
+.project > p { margin: 0; color: var(--ink-soft); flex-grow: 1; }
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+.tags li {
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.15rem 0.7rem;
+  color: var(--ink-soft);
+}
+
+.project-links { margin: 0; font-weight: 600; }
+
+/* ---------- навыки ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.4rem;
+}
+.skill-group h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.4rem;
+}
+.skill-group p { margin: 0; color: var(--ink-soft); }
+
+/* ---------- подвал ---------- */
+.site-footer { border-top: 1px solid var(--line); margin-top: 2rem; }
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  justify-content: space-between;
+  padding-block: 1.6rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.footer-inner p { margin: 0; }
+
+/* ---------- появление при прокрутке ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- фокус для клавиатуры ---------- */
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

@@ -1,0 +1,11 @@
+# Единые переносы строк в репозитории (иначе Windows/CRLF путается с LF)
+* text=auto eol=lf
+
+# бинарники не трогать
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
