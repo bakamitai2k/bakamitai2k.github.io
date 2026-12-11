@@ -5,15 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Николай Рудаков — UI/UX дизайнер</title>
 <meta name="description" content="Портфолио Николая Рудакова, UI/UX дизайнера: Telegram Mini Apps, сервисные прототипы, игровой UX. Кейсы, навыки, контакты.">
+<link rel="canonical" href="https://bakamitai2k.github.io/">
+<link rel="alternate" hreflang="ru" href="https://bakamitai2k.github.io/">
+<link rel="alternate" hreflang="en" href="https://bakamitai2k.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://bakamitai2k.github.io/">
 <meta property="og:title" content="Николай Рудаков — UI/UX дизайнер">
-<meta property="og:description" content="Интерфейсы, которым верят руками: Telegram Mini Apps, сервисные прототипы, игровой UX.">
+<meta property="og:description" content="Интерфейсы, которым доверяют с первого касания: Telegram Mini Apps, сервисные прототипы, игровой UX.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bakamitai2k.github.io/">
+<meta property="og:image" content="https://bakamitai2k.github.io/img/portrait.webp">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="720">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%237C3AED" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portrait.webp" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -48,7 +61,7 @@
     <div class="hero-grid">
       <div>
         <p class="mono">UI/UX дизайнер · Портфолио 2026</p>
-        <h1>Интерфейсы, которым верят руками.</h1>
+        <h1>Интерфейсы, которым доверяют.</h1>
         <p class="hero-sub">Я Николай Рудаков, UI/UX дизайнер. Делаю Telegram Mini Apps, сервисные прототипы и игровой UX: от исследования и сценариев до пиксель-перфект макетов в Figma.</p>
         <div class="cta">
           <a class="btn btn--primary" href="#cases">Смотреть кейсы</a>
@@ -60,7 +73,7 @@
         <span class="spark spark--2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
         <span class="spark spark--3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
         <div class="frame">
-          <img src="img/portrait.webp" width="720" height="720" alt="Портрет Николая Рудакова: киберпанк-образ в наушниках и очках с хромированными элементами">
+          <img src="img/portrait.webp" width="720" height="720" alt="Портрет Николая Рудакова: киберпанк-образ в наушниках и очках с хромированными элементами" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -71,55 +84,67 @@
     <div class="section-head reveal">
       <p class="mono">01 · Кейсы</p>
       <h2>Избранные работы</h2>
-      <p class="section-note">Пять проектов, которые показывают диапазон: от продукта с живыми пользователями до музейной интерактивности. Кейсы Lazy и Драйвит — полностью внутри сайта, остальное — на Behance.</p>
+      <p class="section-note">Два кейса — полностью внутри сайта: исследование, сценарии и все экраны. Ещё три проекта — в подготовке, материалы собираются.</p>
     </div>
     <div class="bento">
-      <article class="card card--case reveal">
-        <div class="case-body">
-          <h3>«Искусство будущего» — Telegram Mini App</h3>
-          <p>Интерактивная карта интересных мест вокзала Курска: более 22 экранов, тёмная тема, логотип и анимированные промо-баннеры.</p>
-          <p class="specs">UX/UI дизайнер · сооснователь · 2024 — н. в. · Figma</p>
-        </div>
-        <a class="card-link stretch" href="https://www.behance.net/nikolairudakov" rel="noopener" target="_blank">Открыть кейс на Behance →</a>
-      </article>
-
-      <article class="card card--case reveal">
-        <img class="case-thumb" src="img/cases/lazy/cover.webp" width="1200" height="939" alt="Lazy — обложка кейса" loading="lazy">
+      <article class="card card--case reveal" data-accent="blue">
+        <a class="case-media" href="cases/lazy.html" tabindex="-1" aria-hidden="true">
+          <img class="case-thumb" src="img/cases/lazy/cover.webp" width="1200" height="939" alt="" loading="lazy" decoding="async">
+        </a>
         <div class="case-body">
           <h3>Lazy — приложение для поиска интересных событий</h3>
           <p>Качественные интервью и анализ конкурентов, пользовательские сценарии и кликабельный прототип сервиса поиска мест и событий.</p>
-          <p class="specs">UX/UI дизайнер · 2023 — н. в. · Figma · 25+ экранов прототипа</p>
+          <p class="specs">UX/UI дизайнер · 2023 · Figma · 25+ экранов прототипа</p>
+          <a class="card-link" href="cases/lazy.html">Открыть кейс <span aria-hidden="true">→</span></a>
         </div>
-        <a class="card-link stretch" href="cases/lazy.html">Открыть кейс →</a>
       </article>
 
-      <article class="card card--case reveal">
-        <div class="case-body">
-          <h3>UX сервисов и браузерных игр — СЕВМАШ</h3>
-          <p>UX менеджера электронных подписей: UI-флоу и сценарии. Параллельно — три браузерные игры: пиксель-арт юниты, палитра, параллакс.</p>
-          <p class="specs">UX дизайнер · 2019 — 2022 · Figma · 3 браузерные игры</p>
-        </div>
-        <a class="card-link stretch" href="https://www.behance.net/nikolairudakov" rel="noopener" target="_blank">Открыть кейс на Behance →</a>
-      </article>
-
-      <article class="card card--case reveal">
-        <img class="case-thumb" src="img/cases/drivait/cover.webp" width="1200" height="939" alt="Драйвит — обложка кейса" loading="lazy">
+      <article class="card card--case reveal" data-accent="warm">
+        <a class="case-media" href="cases/drivait.html" tabindex="-1" aria-hidden="true">
+          <img class="case-thumb" src="img/cases/drivait/cover.webp" width="1200" height="939" alt="" loading="lazy" decoding="async">
+        </a>
         <div class="case-body">
           <h3>Драйвит — приложение для аренды авто</h3>
           <p>Полный проект мобильного приложения для аренды авто: пользовательские сценарии и экраны сервиса.</p>
           <p class="specs">Автор проекта · 2025 · Figma, Sketch, Adobe XD</p>
+          <a class="card-link" href="cases/drivait.html">Открыть кейс <span aria-hidden="true">→</span></a>
         </div>
-        <a class="card-link stretch" href="cases/drivait.html">Открыть кейс →</a>
       </article>
 
-      <article class="card card--case reveal">
-        <img class="case-thumb" src="img/cases/puzzle/cover.webp" width="900" height="900" alt="Пазл для Архангельского музея — экран выбора картины" loading="lazy">
+      <article class="card card--case card--soon reveal" data-accent="violet">
+        <div class="case-media" aria-hidden="true">
+          <span class="case-soon">Скоро</span>
+          <span class="case-index">03</span>
+        </div>
+        <div class="case-body">
+          <h3>«Искусство будущего» — Telegram Mini App</h3>
+          <p>Интерактивная карта интересных мест вокзала Курска: 22+ экрана, тёмная тема, логотип и анимированные промо-баннеры.</p>
+          <p class="specs">UX/UI дизайнер · сооснователь · 2024 — н. в.</p>
+        </div>
+      </article>
+
+      <article class="card card--case card--soon reveal" data-accent="blue">
+        <div class="case-media" aria-hidden="true">
+          <span class="case-soon">Скоро</span>
+          <span class="case-index">04</span>
+        </div>
+        <div class="case-body">
+          <h3>UX сервисов и браузерных игр — СЕВМАШ</h3>
+          <p>UX-менеджер сервиса электронных подписей: UI-флоу и сценарии. Параллельно — три браузерные игры: пиксель-арт юниты, палитра, параллакс.</p>
+          <p class="specs">UX дизайнер · 2019 — 2022 · 3 браузерные игры</p>
+        </div>
+      </article>
+
+      <article class="card card--case card--soon reveal" data-accent="warm">
+        <div class="case-media case-media--cover" aria-hidden="true">
+          <img class="case-thumb" src="img/cases/puzzle/cover.webp" width="900" height="900" alt="" loading="lazy" decoding="async">
+          <span class="case-soon">Скоро</span>
+        </div>
         <div class="case-body">
           <h3>Интерактивный пазл — Архангельский музей</h3>
-          <p>Интерактивный пазл для музея: посетитель выбирает картину из галереи круглых превью или нажимает «Случайная картина», а затем собирает её по фрагментам.</p>
+          <p>Посетитель выбирает картину из галереи круглых превью или нажимает «Случайная картина», затем собирает её по фрагментам.</p>
           <p class="specs">UX/UI дизайнер · 2025 · Figma</p>
         </div>
-        <a class="card-link stretch" href="https://www.behance.net/nikolairudakov" rel="noopener" target="_blank">Открыть кейс на Behance →</a>
       </article>
     </div>
   </section>
@@ -132,7 +157,7 @@
     </div>
     <div class="about-grid">
       <div class="avatar-frame reveal">
-        <img src="img/avatar.webp" width="512" height="512" alt="Николай Рудаков — киберпанк-портрет в наушниках">
+        <img src="img/avatar.webp" width="512" height="512" alt="Николай Рудаков — киберпанк-портрет в наушниках" loading="lazy" decoding="async">
       </div>
       <div class="prose reveal">
         <p>Работаю на стыке продуктового и коммуникационного дизайна с фокусом на UI/UX: для меня дизайн должен быть не только красивым, но и функциональным, учитывающим потребности пользователя. Опыт в IT и product-разработке подтверждает это каждый день.</p>
@@ -151,19 +176,19 @@
     </div>
     <div class="bento bento--skills">
       <div class="card reveal">
-        <h4>Инструменты</h4>
+        <h3>Инструменты</h3>
         <ul class="chip-list"><li>Figma</li><li>Adobe Photoshop</li><li>After Effects</li><li>Lightroom</li><li>Нейросети и AI-инструменты</li><li>Вайбкодинг</li></ul>
       </div>
       <div class="card reveal">
-        <h4>Процесс</h4>
+        <h3>Процесс</h3>
         <ul class="chip-list"><li>Прототипирование</li><li>Usability</li><li>UX-исследования</li><li>User Flow</li><li>Пользовательские сценарии</li></ul>
       </div>
       <div class="card reveal">
-        <h4>Web и код</h4>
+        <h3>Web и код</h3>
         <ul class="chip-list"><li>CSS</li><li>GitHub</li><li>Кликабельные прототипы</li><li>Вёрстка лендингов</li></ul>
       </div>
       <div class="card reveal">
-        <h4>Языки</h4>
+        <h3>Языки</h3>
         <ul class="chip-list"><li>Русский — родной</li><li>Английский — B1 (Intermediate)</li></ul>
       </div>
     </div>
@@ -174,7 +199,8 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Николай Рудаков</p>
-    <p>Пиши: <a href="mailto:nikola94ru@mail.ru">nikola94ru@mail.ru</a> · <a href="https://t.me/l3akamatal" rel="noopener" target="_blank">Telegram</a></p>
+    <!-- ЗАМЕНИТЬ: контакты (почта, Telegram) добавить на финальном этапе, когда репозиторий перестанет быть публичным -->
+    <p><a href="https://www.behance.net/nikolairudakov" rel="noopener" target="_blank">Behance</a></p>
     <p class="mono">Сделано вручную · HTML/CSS/JS · Без конструкторов</p>
   </div>
 </footer>
