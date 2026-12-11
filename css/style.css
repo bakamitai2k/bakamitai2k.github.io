@@ -243,7 +243,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     radial-gradient(95% 80% at 50% 0%, #ECE9FB 0%, #F7F7FA 46%, var(--tile) 100%);
   aspect-ratio: 16 / 9;
   display: grid; place-items: end center;
-  padding: clamp(18px, 3vw, 44px) clamp(18px, 5vw, 72px) 0;
+  padding: clamp(18px, 3vw, 44px) clamp(18px, 5vw, 72px) clamp(16px, 2.5vw, 28px);
   isolation: isolate;
 }
 :root[data-theme="dark"] .hero-stage .stage {
