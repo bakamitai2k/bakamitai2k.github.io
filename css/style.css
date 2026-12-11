@@ -194,7 +194,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .card[data-accent="violet"] { --card-accent: var(--accent-2); }
 .card--case { grid-column: span 7; }
 .card--case:nth-child(2) { grid-column: span 5; }
-.card--case:nth-child(3) { grid-column: span 12; }
+.card--case:nth-child(3), .card--case:nth-child(4) { grid-column: span 6; }
+.case-thumb { border-radius: var(--r-in); width: 100%; height: auto; }
+.above { position: relative; z-index: 1; }
 .card--case:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lift);
@@ -258,6 +260,22 @@ a { color: var(--accent); text-underline-offset: 3px; }
   padding-block: 28px; color: var(--ink-2); font-size: .92rem;
 }
 .footer-inner p { margin: 0; }
+
+/* ---------- страницы кейсов ---------- */
+.case-back { padding-block: 24px 8px; }
+.case-back a { font: 600 .8rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
+.case-back a:hover { color: var(--accent); }
+.case-cover { width: 100%; height: auto; display: block; border-radius: var(--r-card); box-shadow: var(--shadow); }
+.case-title { padding-block: 36px 8px; max-width: 66ch; }
+.case-title h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.025em; line-height: 1.12; margin: 12px 0 0; font-weight: 800; }
+.case-meta { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 20px 0 0; padding: 0; }
+.case-meta li { font: 600 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 5px 12px; }
+.case-intro { max-width: 70ch; padding-block: 20px 8px; color: var(--ink-2); }
+.case-intro p { margin: 0 0 14px; }
+/* галерея: куски кейса подряд, с нулевым отступом */
+.case-stack { max-width: 1440px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 0; }
+.case-stack img { width: 100%; height: auto; display: block; margin: 0; }
+.case-cta { max-width: var(--wrap); margin-inline: auto; padding: 72px 24px 24px; display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- появление при прокрутке ---------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
