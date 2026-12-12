@@ -652,7 +652,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
   width: clamp(88px, 11vw, 124px); height: auto;
   border-radius: var(--r-sm);
 }
-.resume-top h3 {
+.resume-top h2 {
   margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   line-height: 1.1; letter-spacing: -.03em;
 }
@@ -708,6 +708,27 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .resume-item .when { display: flex; gap: 8px; }
   .resume-item .when b { display: inline; }
 }
+
+.resume-page-title { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin: 0; letter-spacing: -.02em; }
+
+/* ---------- CTA резюме (отдельная страница) ---------- */
+.resume-cta { padding-block: clamp(60px, 8vw, 100px); }
+.resume-cta-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(24px, 4vw, 40px) clamp(24px, 4vw, 44px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+:root[data-theme="dark"] .resume-cta-card { box-shadow: var(--shadow-lift); }
+.resume-cta-card h2 { margin: 6px 0 8px; }
+.resume-cta-text { margin: 0; color: var(--ink-2); max-width: 52ch; }
 
 /* ---------- появление при прокрутке ---------- */
 html.js .reveal {
