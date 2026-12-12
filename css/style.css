@@ -627,6 +627,88 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .error-page .hero-sub { margin-inline: 0; }
 .error-page .cta { justify-content: flex-start; }
 
+/* ---------- резюме ---------- */
+.resume { padding-block: clamp(80px, 10vw, 140px); }
+.resume-head {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: 20px 32px; margin-bottom: clamp(28px, 4vw, 44px);
+}
+.resume-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.resume-sheet {
+  max-width: 900px; margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-soft);
+  padding: clamp(28px, 5vw, 60px);
+  display: flex; flex-direction: column;
+  gap: clamp(26px, 3.6vw, 40px);
+}
+:root[data-theme="dark"] .resume-sheet { box-shadow: var(--shadow-lift); }
+.resume-top {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: clamp(18px, 3vw, 30px); align-items: center;
+}
+.resume-top img {
+  width: clamp(88px, 11vw, 124px); height: auto;
+  border-radius: var(--r-sm);
+}
+.resume-top h3 {
+  margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.1; letter-spacing: -.03em;
+}
+.resume-contacts {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 4px 16px;
+  color: var(--ink-2); font-size: .9rem;
+}
+.resume-contacts a { color: var(--accent); text-decoration: none; }
+.resume-contacts a:hover { text-decoration: underline; }
+.resume-block > h4 {
+  margin: 0 0 16px;
+  font: 600 .72rem/1.4 var(--mono); letter-spacing: .01em;
+  color: var(--ink-3);
+}
+.resume-block + .resume-block {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(22px, 3.2vw, 34px);
+}
+.resume-block p {
+  margin: 0 0 12px; max-width: 68ch;
+  color: var(--ink-2); font-size: .95rem; line-height: 1.6;
+}
+.resume-block p:last-child { margin-bottom: 0; }
+.resume-block p strong { color: var(--ink); font-weight: 600; }
+.resume-item {
+  display: grid; grid-template-columns: 150px 1fr;
+  gap: 4px 24px;
+}
+.resume-item + .resume-item { margin-top: 22px; }
+.resume-item .when {
+  color: var(--ink-3); font-size: .84rem; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.resume-item .when b { display: block; font-weight: 600; color: var(--ink-2); }
+.resume-item h5 {
+  margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -.01em;
+}
+.resume-item .role {
+  margin: 2px 0 8px; color: var(--accent);
+  font-weight: 500; font-size: .92rem;
+}
+.resume-item ul {
+  margin: 0; padding-left: 18px;
+  display: flex; flex-direction: column; gap: 5px;
+  color: var(--ink-2); font-size: .92rem; line-height: 1.55;
+}
+.resume-sheet .chip-list { margin-bottom: 12px; }
+.resume-sheet .chip-list li { background: var(--tile); }
+@media (max-width: 680px) {
+  .resume-top { grid-template-columns: 1fr; }
+  .resume-item { grid-template-columns: 1fr; }
+  .resume-item .when { display: flex; gap: 8px; }
+  .resume-item .when b { display: inline; }
+}
+
 /* ---------- появление при прокрутке ---------- */
 html.js .reveal {
   opacity: 0;
@@ -699,4 +781,27 @@ html.js .zoom-in.is-visible { transform: scale(1); }
   body { background: #fff; color: #000; }
   .case-media, .case-facts div, .about-photo { background: #fff; border: 1px solid #ddd; }
   .reveal, .zoom-in { opacity: 1 !important; transform: none !important; }
+}
+
+
+/* ---------- печать резюме ---------- */
+@media print {
+  @page { margin: 14mm; }
+  .site-header, .site-footer, .skip-link,
+  .hero, .hero-stage, .stats,
+  #cases, #about, #skills, .closing,
+  .resume-actions { display: none !important; }
+  .resume { padding: 0 !important; }
+  .resume-head { margin-bottom: 16px; }
+  .resume-sheet {
+    max-width: none; margin: 0; padding: 0;
+    background: #fff; box-shadow: none; border-radius: 0;
+    gap: 18px;
+  }
+  .resume-sheet, .resume-sheet * { color: #000 !important; }
+  .resume-sheet a { text-decoration: none; }
+  .resume-block + .resume-block { border-top-color: #ccc; }
+  .resume-sheet .chip-list li { background: #fff; border: 1px solid #999; }
+  .resume-top img { border: 1px solid #999; }
+  .resume-item { break-inside: avoid; }
 }
