@@ -508,6 +508,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
   padding: 4px 0; color: var(--ink-2); text-decoration: none; }
 .footer-inner a:hover { color: var(--ink); text-decoration: underline; }
 .footer-inner .mono { font-size: .64rem; color: var(--ink-3); }
+.footer-inner .backtop { margin-left: auto; white-space: nowrap; }
 
 /* ---------- страницы кейсов ---------- */
 .case-hero { padding-top: clamp(28px, 4vw, 48px); }
