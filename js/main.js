@@ -122,6 +122,12 @@
     sections.forEach(function (s) { navIo.observe(s); });
   }
 
+  // Печать резюме: кнопка в шапке раздела
+  var printBtn = document.getElementById("printResumeBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
   // Год в подвале
   var year = document.getElementById("year");
   if (year) { year.textContent = String(new Date().getFullYear()); }
