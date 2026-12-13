@@ -54,9 +54,26 @@
 }
 
 /* ---------- каркас ---------- */
+/* Карусельная рамка: постер — карточка, трек готов под дополнительные баннеры */
+.hero-carousel { padding: 12px 24px 0; }
+.hero-track {
+  display: flex;
+  gap: 20px;
+  max-width: 1288px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero-track::-webkit-scrollbar { display: none; }
 .poster-hero {
   position: relative;
-  min-height: min(96vh, 980px);
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  border-radius: var(--r);
+  box-shadow: var(--shadow-soft);
+  min-height: min(86vh, 900px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -189,10 +206,12 @@
 
 /* ---------- мелкий экран ---------- */
 @media (max-width: 720px) {
-  .poster-hero { padding-top: 28px; min-height: 92vh; }
+  .hero-carousel { padding: 8px 12px 0; }
+  .hero-track { gap: 12px; }
+  .poster-hero { padding-top: 28px; min-height: 0; padding-bottom: 96px; }
   .poster-hole-svg { width: 62%; }
   .poster-script { width: 96%; }
-  .poster-mascot { width: clamp(220px, 62vw, 340px); margin-top: -70px; }
+  .poster-mascot { width: clamp(220px, 62vw, 340px); margin-top: -44px; }
   .poster-slogan { width: 96%; }
   .poster-corner-left { left: 18px; }
   .poster-corner-right { right: 18px; }
