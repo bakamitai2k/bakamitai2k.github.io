@@ -55,12 +55,13 @@
 
 /* ---------- каркас ---------- */
 /* Карусельная рамка: постер — карточка, трек готов под дополнительные баннеры */
-.hero-carousel { padding: 12px 24px 0; }
+.hero-carousel { padding: 12px 0 0; }
 .hero-track {
   display: flex;
   gap: 20px;
-  max-width: 1288px;
+  max-width: 1368px;
   margin: 0 auto;
+  padding: 0 40px 48px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -206,10 +207,10 @@
 
 /* ---------- мелкий экран ---------- */
 @media (max-width: 720px) {
-  .hero-carousel { padding: 8px 12px 0; }
-  .hero-track { gap: 12px; }
-  .poster-hero { padding-top: 28px; min-height: 0; padding-bottom: 96px; }
-  .poster-hole-svg { width: 62%; }
+  .hero-carousel { padding: 8px 0 0; }
+  .hero-track { gap: 12px; max-width: none; padding: 0 12px 44px; }
+  .poster-hero { padding-top: 28px; min-height: 0; padding-bottom: 96px; box-shadow: none; }
+  .poster-hole-svg { width: clamp(110px, 36vw, 150px); }
   .poster-script { width: 96%; }
   .poster-mascot { width: clamp(220px, 62vw, 340px); margin-top: -44px; }
   .poster-slogan { width: 96%; }
