@@ -5,8 +5,17 @@
    Токены и правила: docs/DESIGN.md
    ============================================================ */
 
+@font-face {
+  font-family: "Craftwork Grotesk";
+  src: url("../fonts/craftwork-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
+  --display: "Craftwork Grotesk", "Onest", -apple-system, BlinkMacSystemFont, sans-serif;
   --bg: #FFFFFF;
   --tile: #F5F5F7;
   --tile-2: #ECECF0;
@@ -210,7 +219,17 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 .btn--link:hover { text-decoration: underline; }
 
+@font-face {
+  font-family: "Craftwork Grotesk Semi";
+  src: url("../fonts/craftwork-bold-semi.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- hero ---------- */
+h1, h2, h3, .stat b { font-family: var(--display); }
+.hero h1 { font-family: "Craftwork Grotesk Semi"; }
 .hero {
   padding-top: clamp(56px, 8vw, 104px);
   padding-bottom: clamp(20px, 3vw, 32px);

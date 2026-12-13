@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейсы — вариант bento</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--bg); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 64px 24px; }
+  .bento { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; }
+  .b-card {
+    background: var(--tile); border-radius: var(--r); overflow: hidden;
+    display: flex; flex-direction: column; position: relative;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  }
+  .b-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .b-card { grid-row: span 2; }
+  .b-card--feat { }
+  .b-media { aspect-ratio: 1280/860; overflow: hidden; }
+  .b-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .b-card:hover .b-media img { transform: scale(1.035); }
+  .b-body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px; }
+  .b-idx { font: 600 12px/1 var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+  .b-body h3 { font: 700 24px/1.2 var(--sans); color: var(--ink); margin: 0; }
+  .b-body p { font: 400 15px/1.55 var(--sans); color: var(--ink-2); margin: 0; }
+  .b-link { margin-top: auto; font: 600 15px var(--sans); color: var(--accent); text-decoration: none; }
+  .b-link span { display: inline-block; transition: transform .3s; }
+  .b-card:hover .b-link span { transform: translateX(4px); }
+  .b-soon { grid-column: 1 / -1; background: var(--tile); border-radius: var(--r); padding: 10px 28px; }
+  .b-soon-row { display: flex; align-items: center; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .b-soon-row:first-child { border-top: 0; }
+  .b-soon-row .n { font: 600 12px var(--mono); color: var(--ink-3); letter-spacing: .1em; min-width: 26px; }
+  .b-soon-row .t { font: 600 17px var(--sans); color: var(--ink); flex: 1; }
+  .b-soon-row .d { font: 400 14px var(--sans); color: var(--ink-2); display: none; }
+  .b-pill { font: 600 12px var(--sans); color: var(--ink-2); background: var(--tile-2); border-radius: var(--pill); padding: 5px 12px; }
+  @media (max-width: 860px) { .bento { grid-template-columns: 1fr; } .b-card--feat { grid-row: auto; } }
+</style>
+</head>
+<body>
+<section class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">01 · Кейсы</p>
+    <h2>Сначала — главное</h2>
+    <p class="section-note">Два проекта можно изучить целиком. Ещё четыре — в производстве, слежу за сроками и выложу, как только будет что показать.</p>
+  </div>
+  <div class="bento">
+    <article class="b-card b-card--feat">
+      <a class="b-media" href="cases/lazy.html" tabindex="-1" aria-hidden="true"><img src="img/cases/lazy/cover.webp" alt=""></a>
+      <div class="b-body">
+        <span class="b-idx">01</span>
+        <h3>Lazy — приложение для поиска событий</h3>
+        <p>Интервью с пользователями, анализ конкурентов, сценарии и кликабельный прототип сервиса поиска мест.</p>
+        <a class="b-link" href="cases/lazy.html">Открыть кейс <span>→</span></a>
+      </div>
+    </article>
+    <article class="b-card">
+      <a class="b-media" href="cases/drivait.html" tabindex="-1" aria-hidden="true"><img src="img/cases/drivait/cover.webp" alt=""></a>
+      <div class="b-body">
+        <span class="b-idx">02</span>
+        <h3>Драйвит — сервис аренды авто</h3>
+        <p>Полный проект мобильного приложения: от выбора машины и тарифа до завершения поездки.</p>
+        <a class="b-link" href="cases/drivait.html">Открыть кейс <span>→</span></a>
+      </div>
+    </article>
+    <div class="b-soon">
+      <div class="b-soon-row"><span class="n">03</span><span class="t">Vault — лендинг молодёжной карты</span><span class="b-pill">Скоро</span></div>
+      <div class="b-soon-row"><span class="n">04</span><span class="t">«Искусство будущего» — Telegram Mini App</span><span class="b-pill">Скоро</span></div>
+      <div class="b-soon-row"><span class="n">05</span><span class="t">Игра для музея — интерактивная инсталляция</span><span class="b-pill">Скоро</span></div>
+      <div class="b-soon-row"><span class="n">06</span><span class="t">Банковский лендинг — тарифы и карта</span><span class="b-pill">Скоро</span></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

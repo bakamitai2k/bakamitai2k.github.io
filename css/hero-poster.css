@@ -1,0 +1,206 @@
+/* ============================================================
+   hero-poster.css v2 — постерный hero («блистер»).
+   Ассеты — из SVG пользователя: отверстие (Union), леттеринг Get Ready,
+   слоган «Эмоциональный дизан» (обводка 26px), точки с радиальным затуханием.
+   Светлая тема: градиент #5056FC → #E6DEE9. Тёмная — авторская.
+   Типографика/цвета-подписи — на токенах style.css (--sans, --ink-*).
+   ============================================================ */
+
+:root {
+  --poster-grad: linear-gradient(180deg, #5056FC 0%, #E6DEE9 100%);
+  --hole-fill: #FFFFFF;
+  --hole-shade: #1B1430;
+  --hole-shade-o: 0.5;
+  --dots-col: #FFFFFF;
+  --dots-o: 0.5;
+  --script-col: #B9C0FF;
+  --hl-fill: #FFFFFF;
+  --hl-stroke: #0B0B0C;
+  --caption-col: #6E6E73;
+  --mascot-shadow: 0 24px 40px rgba(20, 23, 58, 0.28);
+  --slogan-shadow: 0 18px 30px rgba(10, 12, 40, 0.25);
+}
+
+[data-theme="dark"] {
+  --poster-grad: linear-gradient(180deg, #15184B 0%, #4A4258 100%);
+  --hole-fill: #000000;
+  --hole-shade: #000000;
+  --hole-shade-o: 0.9;
+  --dots-col: #FFFFFF;
+  --dots-o: 0.16;
+  --script-col: #4D569C;
+  --hl-fill: #F2F3F7;
+  --hl-stroke: #000005;
+  --caption-col: #86868B;
+  --mascot-shadow: 0 24px 44px rgba(0, 0, 0, 0.55);
+  --slogan-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --poster-grad: linear-gradient(180deg, #15184B 0%, #4A4258 100%);
+    --hole-fill: #000000;
+    --hole-shade: #000000;
+    --hole-shade-o: 0.9;
+    --dots-col: #FFFFFF;
+    --dots-o: 0.16;
+    --script-col: #4D569C;
+    --hl-fill: #F2F3F7;
+    --hl-stroke: #000005;
+    --caption-col: #86868B;
+    --mascot-shadow: 0 24px 44px rgba(0, 0, 0, 0.55);
+    --slogan-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- каркас ---------- */
+.poster-hero {
+  position: relative;
+  min-height: min(96vh, 980px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 64px;
+  background: var(--poster-grad);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- точки: у центра, к краям плавно гаснут (маска внутри его SVG) ---------- */
+.poster-dots {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  transform: translateX(-50%);
+  width: min(124%, 1500px);
+  color: var(--dots-col);
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--dots-o, 0.5);
+}
+.poster-dots svg { display: block; width: 100%; height: auto; transform: scale(1.8); transform-origin: 50% 0; }
+
+/* ---------- отверстие-«вешалка»: его форма + внутренняя тень, тема-зависимая ---------- */
+.poster-hole-svg {
+  width: clamp(130px, 15vw, 190px);
+  height: auto;
+  margin-top: 8px;
+  z-index: 3;
+  animation: holeIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.hole-shape { fill: var(--hole-fill); }
+.hole-flood {
+  flood-color: var(--hole-shade);
+  flood-opacity: var(--hole-shade-o);
+}
+@keyframes holeIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- скрипт Get Ready: крупно, как в макете ---------- */
+.poster-script-wrap {
+  position: relative;
+  width: min(94%, 1040px);
+  margin-top: clamp(6px, 1.4vw, 18px);
+  transform: rotate(-2deg);
+  z-index: 1;
+}
+/* блюр фона строго по форме букв — чтобы точки не просвечивали сквозь скрипт */
+.poster-script-blur {
+  position: absolute;
+  inset: -1% -0.5%;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  -webkit-mask: url("../get-ready.svg") center / 100% 100% no-repeat;
+  mask: url("../get-ready.svg") center / 100% 100% no-repeat;
+}
+.poster-script {
+  position: relative;
+  color: var(--script-col);
+  animation: scriptIn 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s both;
+  pointer-events: none;
+}
+.poster-script svg { display: block; width: 100%; height: auto; }
+@keyframes scriptIn {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* ---------- маскот ---------- */
+.poster-mascot {
+  width: clamp(260px, 34vw, 460px);
+  height: auto;
+  margin-top: clamp(-150px, -12vw, -90px);
+  z-index: 2;
+  filter: drop-shadow(var(--mascot-shadow));
+  will-change: transform;
+  transition: transform 0.25s ease-out;
+  animation:
+    mascotIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both,
+    mascotFloat 5.5s ease-in-out 1.4s infinite;
+}
+@keyframes mascotIn {
+  from { transform: translateY(60px) scale(0.92); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes mascotFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* ---------- слоган: его SVG с толстой обводкой ---------- */
+.poster-slogan {
+  width: min(92%, 1000px);
+  margin-top: clamp(-26px, -2.6vw, -10px);
+  z-index: 3;
+  animation: riseIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+}
+.poster-slogan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(var(--slogan-shadow));
+}
+@keyframes riseIn {
+  from { transform: translateY(34px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- подпись и корнеры: тихие Apple-подписи на наших токенах ---------- */
+.poster-caption {
+  margin-top: 20px;
+  font: 400 15px/1.4 var(--sans);
+  color: var(--caption-col);
+  z-index: 3;
+  animation: riseIn 0.9s ease 0.6s both;
+}
+.poster-corner {
+  position: absolute;
+  bottom: 28px;
+  font: 400 14px/1.45 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--caption-col);
+  z-index: 3;
+  animation: riseIn 0.9s ease 0.7s both;
+}
+.poster-corner-left { left: 32px; }
+.poster-corner-right { right: 32px; text-align: right; }
+
+/* ---------- мелкий экран ---------- */
+@media (max-width: 720px) {
+  .poster-hero { padding-top: 28px; min-height: 92vh; }
+  .poster-hole-svg { width: 62%; }
+  .poster-script { width: 96%; }
+  .poster-mascot { width: clamp(220px, 62vw, 340px); margin-top: -70px; }
+  .poster-slogan { width: 96%; }
+  .poster-corner-left { left: 18px; }
+  .poster-corner-right { right: 18px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .poster-hole-svg, .poster-script, .poster-mascot,
+  .poster-slogan, .poster-caption, .poster-corner { animation: none; }
+  .poster-mascot { transition: none; }
+}
