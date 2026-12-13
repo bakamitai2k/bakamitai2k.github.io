@@ -317,7 +317,10 @@ h1, h2, h3, .stat b { font-family: var(--display); }
   align-items: start;
 }
 .card--case--b { margin-top: clamp(20px, 4.5vw, 64px); }
-.card--case--a .case-media { aspect-ratio: 16 / 10; }
+/* высоты обложек равны: пропорции колонок 1.4fr/1fr компенсируются aspect 1.4/1 */
+.card--case--a .case-media { aspect-ratio: 1.4; }
+.card--case--b .case-media { aspect-ratio: 1; }
+.card--case--b .case-thumb { object-position: 62% 35%; }
 
 .card--case {
   position: relative;
@@ -779,6 +782,7 @@ html.js .zoom-in.is-visible { transform: scale(1); }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
   .cases-grid { grid-template-columns: 1fr; }
   .card--case--b { margin-top: 0; }
+  .card--case--a .case-media, .card--case--b .case-media { aspect-ratio: 16 / 10; }
   .skills-grid { grid-template-columns: 1fr; }
   .case-facts { grid-template-columns: 1fr; }
   .case-stack { padding-inline: 12px; border-radius: 20px; }
