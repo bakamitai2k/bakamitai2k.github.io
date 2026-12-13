@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обо мне — вариант B</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ---- вариант B: горизонтальная плитка-баннер + три карточки процесса ---- */
+.about-b { padding-block: clamp(80px, 10vw, 140px); }
+.about-b-banner {
+  display: grid; grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 4vw, 56px); align-items: center;
+  background: var(--tile); border-radius: var(--r);
+  padding: clamp(20px, 3vw, 40px);
+}
+.about-b-photo {
+  aspect-ratio: 1 / 1; border-radius: calc(var(--r) * .7);
+  overflow: hidden; background: var(--tile-2);
+}
+.about-b-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.about-b-copy .eyebrow { margin: 0 0 14px; }
+.about-b-copy h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.04; letter-spacing: -.04em; font-weight: 700;
+  max-width: 16ch;
+}
+.about-b-copy p {
+  margin: 0 0 14px; color: var(--ink-2);
+  font-size: 1rem; line-height: 1.6; max-width: 58ch;
+}
+.about-b-copy p strong { color: var(--ink); font-weight: 600; }
+.about-b-copy .about-leadline { color: var(--ink); font-size: 1.1rem; line-height: 1.5; }
+.about-b-copy .about-note { font-size: .92rem; color: var(--ink-3); }
+.about-b-status { margin: 20px 0 0; }
+.about-b-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.8vw, 20px);
+  margin-top: clamp(16px, 2.4vw, 24px);
+}
+.about-b-steps div {
+  background: var(--tile); border-radius: var(--r);
+  padding: 20px 22px;
+}
+.about-b-steps .n {
+  font: 600 12px var(--mono); color: var(--ink-3); letter-spacing: .1em;
+  display: block; margin-bottom: 10px;
+}
+.about-b-steps .t { font: 600 1.02rem/1.35 var(--sans); color: var(--ink); display: block; }
+.about-b-steps .d { display: block; margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 880px) {
+  .about-b-banner { grid-template-columns: 1fr; }
+  .about-b-steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="about-b wrap" id="about">
+    <div class="about-b-banner">
+      <div class="about-b-photo">
+        <img src="img/work-macbook.webp" width="1024" height="1024" alt="3D-аватар: Николай за MacBook, вокруг макеты интерфейсов">
+      </div>
+      <div class="about-b-copy">
+        <p class="eyebrow">02 · Обо мне</p>
+        <h2>Дизайн, который помогает.</h2>
+        <p class="about-leadline">Работаю на стыке продуктового и коммуникационного дизайна: <strong>сначала разбираюсь, как человек решает задачу, потом рисую экраны.</strong></p>
+        <p>Делаю Telegram Mini Apps, сервисы и игровой UX. Веду проект от идеи и прототипа до передачи в разработку.</p>
+        <p class="about-note">Вдохновляюсь культурой и искусством разных эпох. В свободное время собираю браузерные игры: отвечаю за визуал и геймплей.</p>
+        <p class="about-b-status"><span class="tag--pop">Открыт к предложениям</span></p>
+      </div>
+    </div>
+    <div class="about-b-steps">
+      <div><span class="n">01</span><span class="t">Исследование</span><span class="d">Интервью, анализ конкурентов, сценарии и CJM.</span></div>
+      <div><span class="n">02</span><span class="t">Прототип и UI</span><span class="d">Кликабельные потоки, макеты, дизайн-система.</span></div>
+      <div><span class="n">03</span><span class="t">Передача в разработку</span><span class="d">Спеки, поддержка команды до релиза.</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

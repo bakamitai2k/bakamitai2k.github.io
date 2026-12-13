@@ -109,6 +109,23 @@ a { color: var(--accent); text-underline-offset: 3px; }
   letter-spacing: .01em;
   color: var(--ink-3);
 }
+
+.wip-bar {
+  display: flex;
+  justify-content: center;
+  padding: 22px 20px 0;
+}
+
+.wip-pill {
+  font: 600 .68rem/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
 .eyebrow--accent { color: var(--accent); }
 
 /* ---------- ссылка-пропуск ---------- */

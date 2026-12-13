@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обо мне — вариант A</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ---- вариант A: текст слева, фото-карта справа со ступенью, факты плитками ---- */
+.about-a { padding-block: clamp(80px, 10vw, 140px); }
+.about-a-grid {
+  display: grid; grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 72px); align-items: start;
+}
+.about-a-copy .eyebrow { margin: 0 0 18px; }
+.about-a-copy h2 {
+  margin: 0 0 clamp(24px, 3vw, 36px);
+  font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+  line-height: 1.02; letter-spacing: -.045em; font-weight: 700;
+  max-width: 13ch; text-wrap: balance;
+}
+.about-a-copy p {
+  margin: 0 0 18px; color: var(--ink-2);
+  font-size: 1.02rem; line-height: 1.6; max-width: 56ch;
+}
+.about-a-copy p strong { color: var(--ink); font-weight: 600; }
+.about-a-copy .about-leadline {
+  color: var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+  line-height: 1.5; max-width: 46ch;
+}
+.about-a-copy .about-note { font-size: .95rem; color: var(--ink-3); }
+.about-a-status { margin: 26px 0 0; }
+.about-a-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--tile);
+  margin-top: clamp(20px, 4vw, 56px);
+}
+.about-a-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.about-a-facts { display: grid; gap: 12px; margin-top: 12px; }
+.about-a-facts div {
+  background: var(--tile); border-radius: var(--r);
+  padding: 16px 20px;
+  display: flex; align-items: baseline; gap: 14px;
+}
+.about-a-facts .n { font: 600 12px var(--mono); color: var(--ink-3); letter-spacing: .1em; }
+.about-a-facts .t { font: 600 .98rem/1.4 var(--sans); color: var(--ink); }
+.about-a-facts .t span { display: block; font-weight: 400; font-size: .88rem; color: var(--ink-2); margin-top: 2px; }
+@media (max-width: 880px) {
+  .about-a-grid { grid-template-columns: 1fr; }
+  .about-a-photo { margin-top: 0; aspect-ratio: 1 / 1; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="about-a wrap" id="about">
+    <div class="about-a-grid">
+      <div class="about-a-copy">
+        <p class="eyebrow">02 · Обо мне</p>
+        <h2>Дизайн, который помогает.</h2>
+        <p class="about-leadline">Работаю на стыке продуктового и коммуникационного дизайна: <strong>сначала разбираюсь, как человек решает задачу, потом рисую экраны.</strong></p>
+        <p>Делаю Telegram Mini Apps, сервисы и игровой UX. Веду проект от идеи и прототипа до передачи в разработку.</p>
+        <p class="about-note">Вдохновляюсь культурой и искусством разных эпох. В свободное время собираю браузерные игры: отвечаю за визуал и геймплей.</p>
+        <p class="about-a-status"><span class="tag--pop">Открыт к предложениям</span></p>
+      </div>
+      <div>
+        <div class="about-a-photo">
+          <img src="img/work-macbook.webp" width="1024" height="1024" alt="3D-аватар: Николай за MacBook, вокруг макеты интерфейсов">
+        </div>
+        <div class="about-a-facts">
+          <div><span class="n">01</span><span class="t">С 2019 — цифровые продукты<span>от исследования и сценариев до финальных макетов</span></span></div>
+          <div><span class="n">02</span><span class="t">Mini Apps, сервисы, игры<span>ведущий дизайнер: от идеи до передачи в разработку</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
