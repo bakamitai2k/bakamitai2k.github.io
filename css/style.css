@@ -312,19 +312,12 @@ h1, h2, h3, .stat b { font-family: var(--display); }
 
 /* ---------- кейсы ---------- */
 .cases-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
+  display: grid; grid-template-columns: 1.4fr 1fr;
   gap: clamp(28px, 4vw, 44px);
   align-items: start;
 }
-.cases-grid--soon {
-  margin-top: clamp(36px, 5vw, 64px);
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(20px, 2.6vw, 32px);
-}
-.cases-grid--soon .case-body { padding: 14px 2px 0; }
-.cases-grid--soon .case-body h3 { font-size: 1.02rem; }
-.cases-grid--soon .case-body > p { font-size: .86rem; }
-.cases-grid--soon .case-index { font-size: 3.4rem; }
+.card--case--b { margin-top: clamp(20px, 4.5vw, 64px); }
+.card--case--a .case-media { aspect-ratio: 16 / 10; }
 
 .card--case {
   position: relative;
@@ -371,43 +364,27 @@ h1, h2, h3, .stat b { font-family: var(--display); }
 .card-link:hover span { transform: translateX(3px); }
 .card--case:has(.card-link:focus-visible) .case-media { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* неготовые кейсы */
-.card--soon .case-media {
-  background:
-    radial-gradient(120% 110% at 12% 0%, color-mix(in srgb, var(--accent-2) 42%, transparent), transparent 60%),
-    radial-gradient(110% 120% at 96% 100%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 58%),
-    linear-gradient(150deg, #232327, #101012 78%);
+/* «скоро»: одна скруглённая плитка с тихими строками */
+.cases-soon {
+  margin-top: clamp(36px, 5vw, 64px);
+  background: var(--tile);
+  border-radius: var(--r);
+  padding: 6px 28px;
 }
-.card--soon:nth-child(2) .case-media {
-  background:
-    radial-gradient(120% 110% at 88% 0%, color-mix(in srgb, var(--warm) 34%, transparent), transparent 58%),
-    radial-gradient(110% 120% at 4% 100%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 55%),
-    linear-gradient(150deg, #232327, #101012 78%);
+.soon-row {
+  display: flex; align-items: center; gap: 18px;
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
 }
-.card--soon:nth-child(3) .case-media {
-  background:
-    radial-gradient(120% 110% at 50% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 60%),
-    linear-gradient(150deg, #1f1f24, #101012 78%);
+.soon-row:first-child { border-top: 0; }
+.soon-row .n { font: 600 12px var(--mono); color: var(--ink-3); letter-spacing: .1em; min-width: 26px; }
+.soon-row .t { font: 600 1.02rem/1.35 var(--sans); color: var(--ink); flex: 1; min-width: 0; }
+.soon-pill {
+  font: 600 .72rem/1 var(--sans);
+  color: var(--ink-2); background: var(--tile-2);
+  border-radius: var(--pill); padding: 6px 12px;
+  white-space: nowrap;
 }
-.case-index {
-  position: absolute; left: 22px; bottom: 6px;
-  font: 600 4.4rem/1 var(--mono); letter-spacing: -.06em;
-  color: rgba(255, 255, 255, .16);
-}
-.case-soon {
-  position: absolute; top: 16px; left: 16px;
-  padding: 6px 11px; border-radius: var(--pill);
-  font: 600 .62rem/1 var(--mono);
-  color: #fff; background: rgba(20, 20, 24, .5);
-  border: 1px solid rgba(255, 255, 255, .16);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.card--soon .case-media--photo::after {
-  content: ""; position: absolute; inset: 0;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
-  pointer-events: none;
-}
-.case-media--photo .case-index { display: none; }
 
 /* ---------- обо мне ---------- */
 .about { padding-block: clamp(80px, 10vw, 140px); }
@@ -784,9 +761,6 @@ html.js .zoom-in.is-visible { transform: scale(1); }
   .header-inner { gap: 14px; }
   .site-nav { gap: 18px; }
   .hero-stage .stage { aspect-ratio: 16 / 10; }
-  .cases-grid--soon { grid-template-columns: repeat(2, 1fr); }
-  .cases-grid--soon .case-body h3 { font-size: 1.15rem; }
-  .cases-grid--soon .case-body > p { font-size: .95rem; }
   .about-head { grid-template-columns: 1fr; align-items: start; }
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 460px; }
@@ -803,7 +777,8 @@ html.js .zoom-in.is-visible { transform: scale(1); }
   .hero-stage .stage { aspect-ratio: 4 / 4.4; border-radius: 22px; }
   .hero-caption { font-size: .62rem; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
-  .cases-grid, .cases-grid--soon { grid-template-columns: 1fr; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .card--case--b { margin-top: 0; }
   .skills-grid { grid-template-columns: 1fr; }
   .case-facts { grid-template-columns: 1fr; }
   .case-stack { padding-inline: 12px; border-radius: 20px; }

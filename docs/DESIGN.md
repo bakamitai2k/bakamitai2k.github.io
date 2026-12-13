@@ -73,8 +73,8 @@ theme-color в `<head>` должен совпадать с `--bg` обеих т�
 - Контейнер `--wrap`: 1180 px. Шапка `--header-h`: 52 px, sticky, blur `color-mix(bg 80%)` + saturate(180%).
 - Секции: padding-block clamp(72px, 9vw, 128px); `--tight`: clamp(40px, 6vw, 72px); head секции: margin-bottom clamp(32px, 5vw, 56px).
 - **Сетки (плоские, без bento-span'ов v1):**
-  - кейсы: 2 колонки, gap clamp(28px, 4vw, 44px);
-  - «скоро»: 4 колонки, gap clamp(20px, 2.6vw, 32px);
+  - кейсы: 2 колонки 1.4fr/1fr, правая карточка со ступенью clamp(20px, 4.5vw, 64px), gap clamp(28px, 4vw, 44px); обложки: левая 16/10, правая 4/3;
+  - «скоро»: одна плитка `--tile` radius `--r`, строки с hairline `--line`, пилюля `--tile-2`;
   - навыки: 4 колонки, gap clamp(12px, 1.8vw, 20px);
   - обо мне: 5fr / 7fr;
   - stats и case-facts: 4 колонки; resume-sheet: 900 px по центру.
@@ -85,8 +85,8 @@ theme-color в `<head>` должен совпадать с `--bg` обеих т�
 - **Шапка:** sticky blur; слева имя, справа nav (кейсы/обо мне/резюме), RU/EN-переключатель, тумблер темы (sun/moon SVG). Класс `.is-scrolled` при скролле.
 - **Hero:** eyebrow + h1 ≤ 15ch + подзаголовок + CTA-пара; справа `hero-stage` с портретом и подписью (parallax на scroll).
 - **Кнопки:** `.btn--primary` — filled `--ink`/текст `--bg`; `.btn--ghost` — обводка `--line`; `.btn--link` — текст `--accent`; все radius `--pill`, hover translateY(−1px) + soft-тень.
-- **Карточка кейса:** медиа сверху (WebP, lazy, width/height), индекс, заголовок, 2–3 строки, ссылка; hover — подъём media и zoom; фокус клавиатуры — кольцо `--accent` через `:has(:focus-visible)`.
-- **Карточка «скоро»:** градиентный тайл (radial `--accent-2`/`--accent`), крупный индекс, без ссылки.
+- **Карточка кейса:** прозрачная (без tile-подложки): медиа сверху radius `--r` (WebP, lazy, width/height), под ним заголовок, 2–3 строки, ссылка; hover — zoom media; фокус клавиатуры — кольцо `--accent` через `:has(:focus-visible)`.
+- **Карточка «скоро»:** не отдельная карточка, а строка в общей плитке `.cases-soon` (фон `--tile`, radius `--r`): моно-индекс, заголовок, пилюля «Скоро» (`--tile-2`); без ссылки.
 - **Навыки:** `.skills-grid` 4 карточки `.skill` (заголовок + строки).
 - **Обо мне:** фото-плитка + копия 5/7; статус-строка; note.
 - **Закрытие и CTA:** `.closing` с display-заголовком ≤ 18ch и CTA; `.resume-cta` — приглашение скачать резюме.

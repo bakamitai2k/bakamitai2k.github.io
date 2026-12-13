@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейсы — гибридный вариант</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--bg); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 64px 24px; }
+
+  /* ---------- гибридная сетка: два разных размера + ступень ---------- */
+  .hy-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 3.4vw, 44px); align-items: start; }
+  .hy-card { position: relative; }
+  .hy-card--b { margin-top: clamp(20px, 4.5vw, 64px); }
+
+  /* картинка-принт: скрепление-бандоглаз + подпись под краем */
+  .hy-media { position: relative; display: block; border-radius: var(--r); overflow: visible; }
+  .hy-media .frame { border-radius: var(--r); overflow: hidden; background: var(--tile); }
+  .hy-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; transition: transform .9s cubic-bezier(.2,.7,.3,1); }
+  .hy-card--a .frame { aspect-ratio: 16 / 10; }
+  .hy-card--b .frame { aspect-ratio: 4 / 4.6; }
+  .hy-card:hover .frame img { transform: scale(1.03); }
+
+  .clip { position: absolute; top: -14px; width: 34px; height: 40px; color: var(--ink-3); filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+  .clip--l { left: 9%; transform: rotate(-7deg); }
+  .clip--r { right: 9%; transform: rotate(6deg); }
+
+  .hy-cap { display: flex; align-items: baseline; gap: 10px; margin: 10px 2px 0; font: 500 13px/1.4 var(--mono); letter-spacing: .02em; color: var(--ink-3); }
+  .hy-cap .n { font-weight: 600; }
+
+  .hy-body { padding: 14px 2px 0; display: flex; flex-direction: column; gap: 8px; }
+  .hy-body h3 { font: 700 1.35rem/1.25 var(--sans); color: var(--ink); margin: 0; }
+  .hy-card--b .hy-body h3 { font-size: 1.15rem; }
+  .hy-body p { font: 400 .92rem/1.55 var(--sans); color: var(--ink-2); margin: 0; }
+  .hy-link { margin-top: 4px; font: 600 .95rem var(--sans); color: var(--accent); text-decoration: none; }
+  .hy-link span { display: inline-block; transition: transform .3s; }
+  .hy-card:hover .hy-link span { transform: translateX(3px); }
+
+  /* ---------- низ: тихие строки без подложки ---------- */
+  .hy-soon { margin-top: clamp(40px, 6vw, 72px); }
+  .hy-soon-row { display: flex; align-items: center; gap: 18px; padding: 17px 2px; border-top: 1px solid var(--line); }
+  .hy-soon-row:last-child { border-bottom: 1px solid var(--line); }
+  .hy-soon-row .n { font: 600 12px var(--mono); color: var(--ink-3); letter-spacing: .1em; min-width: 26px; }
+  .hy-soon-row .t { font: 600 1.02rem var(--sans); color: var(--ink); flex: 1; }
+  .hy-pill { font: 600 12px var(--sans); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--pill); padding: 4px 12px; }
+
+  @media (max-width: 860px) {
+    .hy-grid { grid-template-columns: 1fr; }
+    .hy-card--b { margin-top: 0; }
+    .hy-card--b .frame { aspect-ratio: 16 / 10; }
+  }
+</style>
+</head>
+<body>
+<section class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">01 · Кейсы</p>
+    <h2>Сначала — главное</h2>
+    <p class="section-note">Lazy и Драйвит можно изучить целиком: исследование, сценарии, каждый экран. Ещё четыре проекта — в производстве.</p>
+  </div>
+
+  <div class="hy-grid">
+    <article class="hy-card hy-card--a">
+      <span class="hy-media">
+        <svg class="clip clip--l" viewBox="0 0 34 40" aria-hidden="true">
+          <path d="M7 2h20a3 3 0 0 1 3 3v9H4V5a3 3 0 0 1 3-3Z" fill="currentColor" opacity=".28"/>
+          <path d="M4 14h26a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-6a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".55"/>
+          <path d="M10 26c-3 3-4 7-3 11M24 26c3 3 4 7 3 11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <svg class="clip clip--r" viewBox="0 0 34 40" aria-hidden="true">
+          <path d="M7 2h20a3 3 0 0 1 3 3v9H4V5a3 3 0 0 1 3-3Z" fill="currentColor" opacity=".28"/>
+          <path d="M4 14h26a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-6a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".55"/>
+          <path d="M10 26c-3 3-4 7-3 11M24 26c3 3 4 7 3 11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <span class="frame"><img src="img/cases/lazy/cover.webp" alt="" loading="lazy"></span>
+      </span>
+      <span class="hy-cap"><span class="n">01</span> Кликабельный прототип · 25+ экранов</span>
+      <div class="hy-body">
+        <h3>Lazy — приложение для поиска событий</h3>
+        <p>Интервью с пользователями, анализ конкурентов, сценарии и кликабельный прототип сервиса поиска мест.</p>
+        <a class="hy-link" href="cases/lazy.html">Открыть кейс <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="hy-card hy-card--b">
+      <span class="hy-media">
+        <svg class="clip clip--l" viewBox="0 0 34 40" aria-hidden="true">
+          <path d="M7 2h20a3 3 0 0 1 3 3v9H4V5a3 3 0 0 1 3-3Z" fill="currentColor" opacity=".28"/>
+          <path d="M4 14h26a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-6a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".55"/>
+          <path d="M10 26c-3 3-4 7-3 11M24 26c3 3 4 7 3 11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <svg class="clip clip--r" viewBox="0 0 34 40" aria-hidden="true">
+          <path d="M7 2h20a3 3 0 0 1 3 3v9H4V5a3 3 0 0 1 3-3Z" fill="currentColor" opacity=".28"/>
+          <path d="M4 14h26a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-6a2 2 0 0 1 2-2Z" fill="currentColor" opacity=".55"/>
+          <path d="M10 26c-3 3-4 7-3 11M24 26c3 3 4 7 3 11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <span class="frame"><img src="img/cases/drivait/cover.webp" alt="" loading="lazy"></span>
+      </span>
+      <span class="hy-cap"><span class="n">02</span> Мобильное приложение · полный цикл</span>
+      <div class="hy-body">
+        <h3>Драйвит — сервис аренды авто</h3>
+        <p>Полный проект: путь от выбора машины и тарифа до завершения поездки.</p>
+        <a class="hy-link" href="cases/drivait.html">Открыть кейс <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+
+  <div class="hy-soon">
+    <div class="hy-soon-row"><span class="n">03</span><span class="t">Vault — лендинг молодёжной карты</span><span class="hy-pill">Скоро</span></div>
+    <div class="hy-soon-row"><span class="n">04</span><span class="t">«Искусство будущего» — Telegram Mini App</span><span class="hy-pill">Скоро</span></div>
+    <div class="hy-soon-row"><span class="n">05</span><span class="t">Игра для музея — интерактивная инсталляция</span><span class="hy-pill">Скоро</span></div>
+    <div class="hy-soon-row"><span class="n">06</span><span class="t">Банковский лендинг — тарифы и карта</span><span class="hy-pill">Скоро</span></div>
+  </div>
+</section>
+</body>
+</html>
