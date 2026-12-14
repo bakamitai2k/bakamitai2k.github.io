@@ -76,38 +76,20 @@
   .hb { position: absolute; }
   .hb-label-tl { left: 4.2%; top: 7%; }
   .hb-label-tr { right: 4.2%; top: 7%; }
-  .hb-slot {
-    left: 44.7%; top: 8%; width: 9.4%; height: 7%;
-    background: rgba(105, 76, 48, .38);
-    border-radius: 999px;
-    box-shadow: inset 0 2px 6px rgba(60, 40, 20, .45);
-  }
+  .hb-hole { position: absolute; top: 2.4%; left: 50%; transform: translateX(-50%); margin-top: 0; animation: none; }
   .hb-head   { left: 11.8%; top: 17.5%; width: 37.5%; }
   .hb-star   { left: 12.2%; top: 21%; width: 14%; }
   .hb-yuma   { left: 38.6%; top: 23%; width: 13%; z-index: 2; }
   .hb-gg     { left: 78%; top: 21.5%; width: 8.5%; }
-  .hb-bub    { left: 49%; top: 27%; width: 21.5%; }
+  .hb-bub { left: 52%; top: 26.5%; width: 25%; }
   .hb-globe  { left: 20.6%; top: 60.0%; width: 9.2%; }
   .hb-ticket { left: 72.4%; top: 62.5%; width: 13.6%; }
-  .hb-cta {
-    left: 35.8%; top: 83.6%; width: 16.5%;
-    display: grid; place-items: center;
-    background: #FBF7F0; color: #4A3421;
-    border-radius: 999px;
-    padding: .9% 1.6%;
-    font-weight: 600;
-    font-size: clamp(9px, .95vw, 14px);
-    white-space: nowrap;
-    text-decoration: none;
-    box-shadow: 0 4px 14px rgba(60,40,20,.25);
-  }
-  .hb-cta:hover { background: #fff; }
-  .hb-cases { left: 60.2%; top: 85.4%; color: #4A3421; text-decoration: none; opacity: .8; }
-  .hb-cases:hover { opacity: 1; text-decoration: underline; }
+  .hb-actions { position: absolute; left: 50%; transform: translateX(-50%); top: 81%; display: flex; align-items: center; gap: 18px; z-index: 3; }
   .flip-face img { display: block; height: auto; }
   @media (max-width: 720px) {
-    .hb-cta { font-size: 7.5px; padding: .7% 1.2%; left: 50%; transform: translateX(-50%); width: auto; }
-    .hb-cases { font-size: 8px; left: 50%; transform: translateX(-50%); top: 90.5%; }
+    .hb-actions { gap: 10px; top: 79%; }
+    .hb-actions .btn { padding: 8px 14px; font-size: 12px; }
+    .hb-actions .btn--link { font-size: 12px; }
     .flip-back { font-size: 8px; }
   }
 
@@ -1631,7 +1613,21 @@
       <div class="flip-face flip-back" aria-hidden="false">
         <span class="hb hb-label-tl">Design by human</span>
         <span class="hb hb-label-tr">Powered by AI</span>
-        <span class="hb hb-slot"></span>
+        <svg class="poster-hole-svg hb-hole" viewBox="0 0 240 74" aria-hidden="true">
+  <defs>
+    <filter id="holeInnerB" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset in="SourceAlpha" dx="4" dy="6" result="off"/>
+      <feGaussianBlur in="off" stdDeviation="3" result="blur"/>
+      <feComposite in="blur" in2="SourceAlpha" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="ring"/>
+      <feFlood class="hole-flood" flood-opacity="0.55" result="col"/>
+      <feComposite in="col" in2="ring" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#holeInnerB)">
+    <path class="hole-shape" d="M120 0C128.342 0 135.862 3.52267 141.152 9.16165C147.805 16.2536 155.669 24 165.393 24H214.999C228.806 24 240 35.1929 240 49C240 62.807 228.807 73.9997 215 74H25C11.1929 74 -0.000976562 62.8071 -0.000976562 49C-0.000976562 35.193 11.1921 24.0003 24.999 24H74.6068C84.3312 24 92.1945 16.2536 98.848 9.16166C104.138 3.52267 111.658 0 120 0Z"/>
+  </g>
+</svg>
         <img class="hb hb-head" src="img/hero-back/head.webp" alt="Голова москота" width="839" height="808">
         <img class="hb hb-star" src="img/hero-back/world-star.svg" alt="" width="120" height="120">
         <img class="hb hb-yuma" src="img/hero-back/yuma-wordmark.svg" alt="" width="200" height="60">
@@ -1639,8 +1635,10 @@
         <img class="hb hb-bub" src="img/hero-back/chat-bubbles.svg" alt="" width="300" height="330">
         <img class="hb hb-globe" src="img/hero-back/globe-v.svg" alt="" width="130" height="130">
         <img class="hb hb-ticket" src="img/hero-back/ticket-some-time.svg" alt="" width="200" height="120">
-        <a class="hb hb-cta" href="#contact">Предложить сотрудничество</a>
-        <a class="hb hb-cases" href="cases/">Кейсы</a>
+        <div class="hb hb-actions">
+          <a class="btn btn--primary hb-cta" href="#contact">Предложить сотрудничество</a>
+          <a class="btn btn--link hb-cases" href="cases/">Кейсы</a>
+        </div>
       </div>
     </div>
   </div>
