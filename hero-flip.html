@@ -35,7 +35,7 @@
 
   .flip-zone { height: 240vh; position: relative; }
   .flip-stage {
-    position: sticky; top: 0; height: 100vh;
+    position: sticky; top: 0; height: 100vh; height: 100svh;
     display: grid; place-items: center;
     perspective: 1800px;
   }
@@ -66,6 +66,11 @@
   .hb { position: absolute; }
   .hb-label-tl { left: 4.2%; top: 7%; }
   .hb-label-tr { right: 4.2%; top: 7%; }
+  /* угловые подписи — та же микротипографика, что и у постера на фронте */
+  .hb-label-tl, .hb-label-tr {
+    font: 400 clamp(11px, 1vw, 14px)/1.45 var(--sans);
+    letter-spacing: .01em;
+  }
   .hb-hole { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); margin-top: 0; animation: none; }
   .hb-head   { left: 11.8%; top: 17.5%; width: 37.5%; }
   .hb-star   { left: 12.2%; top: 21%; width: 14%; }
@@ -75,6 +80,17 @@
   .hb-globe  { left: 20.6%; top: 60.0%; width: 9.2%; }
   .hb-ticket { left: 72.4%; top: 62.5%; width: 13.6%; }
   .hb-actions { position: absolute; left: 0; right: 0; top: 81%; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 3; }
+  /* кнопки на картоне: белый питль и тёмный текст — контраст ≥ 7:1 на #D3AC83 */
+  .flip-back .btn--primary { background: #FFFFFF; color: #1D1D1F; }
+  .flip-back .btn--primary:hover { background: #F5F5F7; }
+  .flip-back .btn--link { color: #3E2C1C; }
+  .flip-back .btn--link:hover { color: #000000; }
+  .flip-back :focus-visible { outline-color: #1D1D1F; }
+  /* reduced motion: без 3D-поворота, смена стороны мгновенно на середине */
+  .reduce-flip .flip-card.is-back .flip-front,
+  .reduce-flip .flip-card:not(.is-back) .flip-back { visibility: hidden; }
+  /* без поворота карты задняя сторона стоит «к нам» зеркалом — снимаем rotateY */
+  .reduce-flip .flip-card.is-back .flip-back { transform: none; }
   .flip-face img { display: block; height: auto; }
   @media (max-width: 720px) {
     .flip-card { aspect-ratio: 3 / 4; }
@@ -86,7 +102,6 @@
     .hb-globe { left: 8%;  top: 58%; width: 13%; }
     .hb-ticket{ left: 56%; top: 57%; width: 26%; }
     .hb-actions { top: 76%; gap: 12px; }
-    .flip-back { font-size: 8px; }
   }
 
 .flip-zone { position: relative; }
@@ -1614,7 +1629,7 @@
   <div class="poster-corner poster-corner-right">Powered by AI</div>
 </section>
       </div>
-      <div class="flip-face flip-back" aria-hidden="false">
+      <div class="flip-face flip-back" aria-hidden="true" inert>
         <span class="hb hb-label-tl">Design by human</span>
         <span class="hb hb-label-tr">Powered by AI</span>
         <svg class="poster-hole-svg hb-hole" viewBox="0 0 240 74" aria-hidden="true">
@@ -1636,12 +1651,12 @@
         <img class="hb hb-star" src="img/hero-back/world-star.svg" alt="" width="120" height="120">
         <img class="hb hb-yuma" src="img/hero-back/yuma-wordmark.svg" alt="" width="200" height="60">
         <img class="hb hb-gg" src="img/hero-back/gg-heart.svg" alt="" width="90" height="80">
-        <img class="hb hb-bub" src="img/hero-back/chat-bubbles.svg" alt="" width="300" height="330">
+        <img class="hb hb-bub" src="img/hero-back/chat-bubbles.svg" role="img" width="300" height="330" aria-label="Переписка в чате: «Привет, сделаем что-нибудь классное?» — «Ты нас заинтересовал» — «Посмотрите моё портфолио, обсудим наш будущий проект»">
         <img class="hb hb-globe" src="img/hero-back/globe-v.svg" alt="" width="130" height="130">
         <img class="hb hb-ticket" src="img/hero-back/ticket-some-time.svg" alt="" width="200" height="120">
         <div class="hb hb-actions">
-          <a class="btn btn--primary hb-cta" href="#contact">Предложить сотрудничество</a>
-          <a class="btn btn--link hb-cases" href="cases/">Кейсы</a>
+          <a class="btn btn--primary hb-cta" href="https://t.me/bakamitai2k" rel="noopener" target="_blank">Предложить сотрудничество</a>
+          <a class="btn btn--link hb-cases" href="#cases">Кейсы</a>
         </div>
       </div>
     </div>
@@ -1804,17 +1819,33 @@
   const zone = document.getElementById('flipzone');
   const card = document.getElementById('flipCard');
   const back = document.querySelector('.flip-back');
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
   let ticking = false;
   function flip() {
     const r = zone.getBoundingClientRect();
     const vh = window.innerHeight;
     const total = zone.offsetHeight - vh;
     const p = Math.min(1, Math.max(0, -r.top / total));
-    card.style.transform = 'rotateY(' + (p * 180) + 'deg)';
-    back.setAttribute('aria-hidden', p > 0.5 ? 'false' : 'true');
+    const shown = p > 0.5;
+    if (reduceMQ.matches) {
+      // без движения: сторона меняется мгновенно, без 3D-поворота
+      card.style.transform = 'none';
+      document.documentElement.classList.add('reduce-flip');
+      card.classList.toggle('is-back', shown);
+    } else {
+      document.documentElement.classList.remove('reduce-flip');
+      card.classList.remove('is-back');
+      card.style.transform = 'rotateY(' + (p * 180) + 'deg)';
+    }
+    // скрытая сторона недоступна ни клавиатуре, ни скринридеру
+    back.setAttribute('aria-hidden', shown ? 'false' : 'true');
+    back.inert = !shown;
     ticking = false;
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(flip); } }, { passive: true });
+  addEventListener('resize', flip);
+  // смена настройки «уменьшить движение» прямо во время сессии
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', flip);
   flip();
 </script>
 </body>
