@@ -27,7 +27,31 @@
       var current = root.getAttribute("data-theme") ||
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       var next = current === "dark" ? "light" : "dark";
-      apply(next);
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (document.startViewTransition && !calm) {
+        // Круг расходуется от центра кнопки: координаты и радиус — в переменные,
+        // их читают ::view-transition-new(root) в style.css
+        var rect = btn.getBoundingClientRect();
+        var x = rect.left + rect.width / 2;
+        var y = rect.top + rect.height / 2;
+        var r = Math.hypot(Math.max(x, (window.innerWidth || 0) - x),
+                           Math.max(y, (window.innerHeight || 0) - y));
+        root.style.setProperty("--vt-x", x + "px");
+        root.style.setProperty("--vt-y", y + "px");
+        root.style.setProperty("--vt-r", Math.ceil(r) + "px");
+        document.startViewTransition(function () { apply(next); });
+      } else {
+        apply(next);
+      }
+
+      // Полоса браузера следует за выбранной темой
+      var metaColor = next === "dark" ? "#000000" : "#FFFFFF";
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < metas.length; i++) {
+        metas[i].setAttribute("content", metaColor);
+      }
+
       try { localStorage.setItem("theme", next); } catch (e) { /* приватный режим */ }
     });
   }

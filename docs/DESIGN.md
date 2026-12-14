@@ -91,7 +91,7 @@ theme-color в `<head>` должен совпадать с `--bg` обеих т�
 - **Навыки:** `.skills-grid` 4 карточки `.skill` (заголовок + строки).
 - **Обо мне:** баннер 5/7 с 3D-аватаром за MacBook (`work-macbook.webp`), копия и статус-строка; ниже — три шага процесса.
 - **Закрытие и CTA:** `.closing` с display-заголовком ≤ 18ch и CTA; `.resume-cta` — приглашение скачать резюме.
-- **Страница кейса:** `case-back` → обложка (`case-cover-wrap`, radius `--r`, soft-тень) → `case-title` (eyebrow + h1 + чипы `case-meta`) → `case-intro` (border-top `--line`, ≤ 72ch) → `case-facts` (dl, 4 колонки) → `case-jump` → главы `.case-chapter` (eyebrow + h2 + абзац + `.case-slides` с радиусом) → `case-cta` → `next-case`. Непрерывная колонна слайдов внутри главы, без зазоров.
+- **Страница кейса:** `case-back` → обложка (`case-cover-wrap`, radius `--r`, soft-тень) → `case-title` (eyebrow + h1 + чипы `case-meta`) → `case-intro` (border-top `--line`, ≤ 72ch) → `case-facts` (dl, 4 колонки) → `case-jump` → `.case-stack` — непрерывная колонна слайдов без зазоров и глав (один экспорт Behance, разделённый на файлы ради скорости загрузки), радиус `--r`, фон `--tile` → `case-cta` → `next-case`.
 - **Подвал:** имя/ссылка/год + `.backtop` «↑ Наверх» справа (`#top`).
 - **404:** `.error-page` — eyebrow «404», h1, подсказка, три кнопки; head-мета как у всех страниц v2.
 
@@ -120,3 +120,4 @@ theme-color в `<head>` должен совпадать с `--bg` обеих т�
 
 - **v1.1 → v2.0:** удалён Y2K-слой (неон, хром, sparkles, tech-полосы); Inter + JetBrains Mono → Onest; акценты #2E4BF0/#7C3AED → #0066CC/#6E56CF (light), dark bg #0A0A0A → #000000, accent dark #6E8BFF → #2997FF; pop #D6F32F → #34C759; bento-12-колонок → плоские сетки 2/4; radius 20–24 → 28/18; контейнер 1120 → 1180; добавлены `.backtop` в футере и страница 404 в системе.
 - **v2.0 → v2.1 (14.12.2026):** постерный hero (`hero-poster.css`), 3D-аватар, страница резюме, главы кейсов, Craftwork Grotesk для display, `--ink-3` = `--ink-2`, соцпревью 1200×630.
+- **v2.1 → v2.2 (14.12.2026):** кейсы снова непрерывной колонной слайдов — главы убраны по просьбе автора (это один экспорт Behance, разделённый на файлы для скорости загрузки), возвращён первый слайд 01; смена темы анимирована: круг расходится от кнопки (View Transitions API, без анимации при `prefers-reduced-motion`), `meta theme-color` следует за выбранной темой.

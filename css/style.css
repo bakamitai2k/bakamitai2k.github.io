@@ -144,7 +144,19 @@
 }.theme-btn svg { width: 16px; height: 16px; }.i-sun { display: none; }.i-moon { display: block; }@media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .i-sun { display: block; }
   :root:not([data-theme="light"]) .i-moon { display: none; }
-}:root[data-theme="dark"] .i-sun { display: block; }:root[data-theme="dark"] .i-moon { display: none; }:root[data-theme="light"] .i-sun { display: none; }:root[data-theme="light"] .i-moon { display: block; }/* ---------- секции ---------- */
+}:root[data-theme="dark"] .i-sun { display: block; }:root[data-theme="dark"] .i-moon { display: none; }:root[data-theme="light"] .i-sun { display: none; }:root[data-theme="light"] .i-moon { display: block; }
+
+/* Смена темы: новый слой раскрывается кругом от кнопки (js/main.js задаёт --vt-*) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: theme-circle .5s cubic-bezier(.3, 0, .2, 1) both; }
+}
+@keyframes theme-circle {
+  from { clip-path: circle(0px at var(--vt-x, 92%) var(--vt-y, 28px)); }
+  to { clip-path: circle(var(--vt-r, 200vmax) at var(--vt-x, 92%) var(--vt-y, 28px)); }
+}
+
+/* ---------- секции ---------- */
 .section { padding-block: clamp(72px, 9vw, 128px); }.section--tight { padding-block: clamp(40px, 6vw, 72px); }.section-head { margin-bottom: clamp(32px, 5vw, 56px); }.section-head .mono { margin-bottom: 14px; }.section h2,
 .display {
   margin: 0;
@@ -394,23 +406,11 @@ h1, h2, h3, .stat b { font-family: var(--display); }.hero h1 { font-family: "Cra
 }.case-stack {
   max-width: var(--wrap); margin: clamp(40px, 6vw, 64px) auto 0;
   padding-inline: 28px;
+  display: flex; flex-direction: column; gap: 0;
+  border-radius: var(--r); overflow: hidden;
+  background: var(--tile);
 }
 .case-stack img { width: 100%; height: auto; display: block; }
-
-/* кейс разбит на главы: заголовок + непрерывный блок слайдов */
-.case-chapter { margin-top: clamp(52px, 8vw, 92px); }
-.case-stack > .case-chapter:first-child { margin-top: 0; }
-.case-chapter-head { max-width: 700px; margin: 0 auto clamp(20px, 3vw, 30px); }
-.case-chapter-head .eyebrow { margin: 0 0 10px; }
-.case-chapter-head h2 {
-  margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-  line-height: 1.1; letter-spacing: -.03em; font-weight: 700; color: var(--ink);
-}
-.case-chapter-head p:last-child {
-  margin: 12px 0 0; color: var(--ink-2);
-  font-size: 1rem; line-height: 1.6;
-}
-.case-slides { border-radius: var(--r); overflow: hidden; }
 .case-cta {
   max-width: var(--wrap); margin-inline: auto;
   padding: clamp(48px, 6vw, 80px) 28px clamp(24px, 3vw, 32px);
@@ -552,9 +552,7 @@ html.js .reveal {
   .card--case--a .case-media, .card--case--b .case-media { aspect-ratio: 16 / 10; }
   .skills-grid { grid-template-columns: 1fr; }
   .case-facts { grid-template-columns: 1fr; }
-  .case-stack { padding-inline: 12px; }
-  .case-chapter { margin-top: 44px; }
-  .case-slides { border-radius: 20px; }
+  .case-stack { padding-inline: 12px; border-radius: 20px; }
   .case-cta, .next-case { padding-inline: 20px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
 }/* ---------- печать ---------- */
