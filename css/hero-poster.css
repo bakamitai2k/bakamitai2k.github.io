@@ -16,7 +16,7 @@
   --script-col: #B9C0FF;
   --hl-fill: #FFFFFF;
   --hl-stroke: #0B0B0C;
-  --caption-col: #6E6E73;
+  --caption-col: #58585D;
   --mascot-shadow: 0 24px 40px rgba(20, 23, 58, 0.28);
   --slogan-shadow: 0 18px 30px rgba(10, 12, 40, 0.25);
 }
@@ -31,7 +31,7 @@
   --script-col: #4D569C;
   --hl-fill: #F2F3F7;
   --hl-stroke: #000005;
-  --caption-col: #86868B;
+  --caption-col: #C7C7CC;
   --mascot-shadow: 0 24px 44px rgba(0, 0, 0, 0.55);
   --slogan-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
 }
@@ -47,7 +47,7 @@
     --script-col: #4D569C;
     --hl-fill: #F2F3F7;
     --hl-stroke: #000005;
-    --caption-col: #86868B;
+    --caption-col: #C7C7CC;
     --mascot-shadow: 0 24px 44px rgba(0, 0, 0, 0.55);
     --slogan-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
   }
