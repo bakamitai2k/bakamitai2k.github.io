@@ -43,4 +43,18 @@
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://bakamitai2k.github.io/resume.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bakamitai2k.github.io/resume.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bakamitai2k.github.io/en/resume.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bakamitai2k.github.io/en/resume.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bakamitai2k.github.io/resume.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bakamitai2k.github.io/en/resume.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
