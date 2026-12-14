@@ -40,7 +40,7 @@
     perspective: 1800px;
   }
   .flip-card {
-    width: min(1160px, 92vw);
+    width: min(var(--wrap), 92vw);
     aspect-ratio: 1440 / 1018;
     position: relative;
     transform-style: preserve-3d;
@@ -52,18 +52,8 @@
     -webkit-backface-visibility: hidden;
     border-radius: var(--r);
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0,0,0,.18);
+    box-shadow: var(--shadow-lift);
   }
-  /* ---- front (placeholder poster) ---- */
-  .flip-front {
-    background: #241C16;
-    display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
-    padding: 6% 7%;
-    color: #F5F0E8;
-  }
-  .flip-front img { width: 88%; justify-self: center; }
-  .flip-front h2 { font-size: clamp(28px, 4.6vw, 64px); margin: 0 0 12px; line-height: 1.02; }
-  .flip-front p { font-size: clamp(14px, 1.3vw, 18px); color: #C9BFB2; margin: 0; max-width: 34ch; }
   /* ---- back (package card) ---- */
   .flip-back {
     transform: rotateY(180deg);
@@ -76,7 +66,7 @@
   .hb { position: absolute; }
   .hb-label-tl { left: 4.2%; top: 7%; }
   .hb-label-tr { right: 4.2%; top: 7%; }
-  .hb-hole { position: absolute; top: 2.4%; left: 50%; transform: translateX(-50%); margin-top: 0; animation: none; }
+  .hb-hole { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); margin-top: 0; animation: none; }
   .hb-head   { left: 11.8%; top: 17.5%; width: 37.5%; }
   .hb-star   { left: 12.2%; top: 21%; width: 14%; }
   .hb-yuma   { left: 38.6%; top: 23%; width: 13%; z-index: 2; }
@@ -84,12 +74,18 @@
   .hb-bub { left: 52%; top: 26.5%; width: 25%; }
   .hb-globe  { left: 20.6%; top: 60.0%; width: 9.2%; }
   .hb-ticket { left: 72.4%; top: 62.5%; width: 13.6%; }
-  .hb-actions { position: absolute; left: 50%; transform: translateX(-50%); top: 81%; display: flex; align-items: center; gap: 18px; z-index: 3; }
+  .hb-actions { position: absolute; left: 0; right: 0; top: 81%; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 3; }
   .flip-face img { display: block; height: auto; }
   @media (max-width: 720px) {
-    .hb-actions { gap: 10px; top: 79%; }
-    .hb-actions .btn { padding: 8px 14px; font-size: 12px; }
-    .hb-actions .btn--link { font-size: 12px; }
+    .flip-card { aspect-ratio: 3 / 4; }
+    .hb-head  { left: 2%;  top: 14%; width: 46%; }
+    .hb-star  { left: 0%;  top: 15%; width: 20%; }
+    .hb-yuma  { left: 50%; top: 10%; width: 26%; }
+    .hb-gg    { left: 80%; top: 8%;  width: 14%; }
+    .hb-bub   { left: 48%; top: 22%; width: 48%; }
+    .hb-globe { left: 8%;  top: 58%; width: 13%; }
+    .hb-ticket{ left: 56%; top: 57%; width: 26%; }
+    .hb-actions { top: 76%; gap: 12px; }
     .flip-back { font-size: 8px; }
   }
 
@@ -98,6 +94,14 @@
 .flip-front .poster-hero { min-height: 0; height: 100%; width: 100%; border-radius: 0; box-shadow: none; padding-bottom: 24px; justify-content: flex-start; }
 .flip-front .poster-script-wrap { width: min(86%, 940px); }
 .flip-front .poster-mascot { width: 340px; }
+</style>
+<style>
+  @media (max-width: 720px) {
+    .flip-front .poster-hero { min-height: 100% !important; padding-top: 12px !important; padding-bottom: 56px !important; }
+    .flip-front .poster-script-wrap { width: 86% !important; }
+    .flip-front .poster-mascot { width: clamp(180px, 56vw, 280px) !important; margin-top: -30px !important; }
+    .flip-front .poster-slogan { width: 80% !important; margin-top: -10px !important; }
+  }
 </style>
 </head>
 <body id="top">
