@@ -405,9 +405,9 @@ h1, h2, h3, .stat b { font-family: var(--display); }.hero h1 { font-family: "Cra
   font-weight: 500; font-size: .95rem; color: var(--accent); text-decoration: none;
 }.case-stack {
   max-width: var(--wrap); margin: clamp(40px, 6vw, 64px) auto 0;
-  padding-inline: 28px;
+  padding-inline: 0;
   display: flex; flex-direction: column; gap: 0;
-  border-radius: var(--r); overflow: hidden;
+  border-radius: 43px; overflow: hidden;
   background: transparent;
 }
 .case-stack img { width: 100%; height: auto; display: block; }
@@ -552,7 +552,6 @@ html.js .reveal {
   .card--case--a .case-media, .card--case--b .case-media { aspect-ratio: 16 / 10; }
   .skills-grid { grid-template-columns: 1fr; }
   .case-facts { grid-template-columns: 1fr; }
-  .case-stack { padding-inline: 12px; border-radius: 20px; }
   .case-cta, .next-case { padding-inline: 20px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
 }/* ---------- печать ---------- */
