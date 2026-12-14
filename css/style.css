@@ -817,3 +817,12 @@ html.js .zoom-in.is-visible { transform: scale(1); }
   .resume-top img { border: 1px solid #999; }
   .resume-item { break-inside: avoid; }
 }
+
+/* HIG: touch targets >= 44px via invisible hit-area, press feedback */
+.logo, .site-nav a, .lang a, .theme-btn, .site-footer a, .backtop, .card-link { position: relative; }
+.logo::after, .site-nav a::after, .lang a::after, .theme-btn::after, .site-footer a::after, .backtop::after, .card-link::after {
+  content: ""; position: absolute; inset: -13px -12px;
+}
+.site-nav a:active, .lang a:active, .logo:active, .site-footer a:active, .backtop:active, .card-link:active, .theme-btn:active { opacity: .55; }
+.btn { transition: transform .15s ease; }
+.btn:active { transform: scale(.97); }
