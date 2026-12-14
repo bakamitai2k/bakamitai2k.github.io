@@ -408,7 +408,7 @@ h1, h2, h3, .stat b { font-family: var(--display); }.hero h1 { font-family: "Cra
   padding-inline: 28px;
   display: flex; flex-direction: column; gap: 0;
   border-radius: var(--r); overflow: hidden;
-  background: var(--tile);
+  background: transparent;
 }
 .case-stack img { width: 100%; height: auto; display: block; }
 .case-cta {
