@@ -32,20 +32,50 @@
 <link rel="stylesheet" href="css/hero-poster.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
 <style>
+  /* ------------------------------------------------------------
+     Hero flip: front = poster, back = kraft package.
+     The cardboard is its own material palette (like --poster-*);
+     type and spacing still come from the site tokens.
+     Scroll turns the card, then leaves a dwell so the back can
+     actually be read and used before the section leaves.
+     ------------------------------------------------------------ */
+  :root {
+    --kraft: #D3AC83;
+    --kraft-ink: #3E2C1C;
+    --kraft-paper: #F7F4EF;
+    --kraft-blue: #2563EB;
+    --kraft-line: rgba(62, 44, 28, .18);
+    --flip-ease: cubic-bezier(.22, .61, .36, 1);
+  }
 
-  .flip-zone { height: 240vh; position: relative; }
+  .flip-zone { height: 200vh; position: relative; }
   .flip-stage {
-    position: sticky; top: 0; height: 100vh; height: 100svh;
-    display: grid; place-items: center;
+    /* sticks right below the real header (measured by the script) and
+       is exactly one screen tall from the place the hero starts, so the
+       toggle never falls below the fold on a short laptop */
+    position: sticky; top: var(--flip-top, 0px);
+    height: var(--flip-h, 100vh); height: var(--flip-h, 100svh);
+    box-sizing: border-box;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+    padding: 12px 16px 14px;
     perspective: 1800px;
   }
   .flip-card {
     width: min(var(--wrap), 92vw);
     aspect-ratio: 1440 / 1018;
     position: relative;
+    flex: none;
+    transform: rotateY(var(--flip-angle, 0deg));
     transform-style: preserve-3d;
-    will-change: transform;
   }
+  /* with JS the card is also capped by the viewport height, so it is
+     never half-hidden behind a laptop dock or a phone toolbar */
+  html.js .flip-card {
+    width: min(var(--wrap), 92vw, calc((100svh - 200px) * 1440 / 1018));
+  }
+  .flip-card.is-live { will-change: transform; }
   .flip-face {
     position: absolute; inset: 0;
     backface-visibility: hidden;
@@ -54,68 +84,311 @@
     overflow: hidden;
     box-shadow: var(--shadow-lift);
   }
-  /* ---- back (package card) ---- */
-  .flip-back {
-    transform: rotateY(180deg);
-    background-color: #D3AC83;
-    background-image: url(img/hero-back/cardboard-tile.webp);
-    background-size: 825px;
-    color: #4A3421;
-    font-size: clamp(10px, 1.05vw, 15px);
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .flip-face {
+      box-shadow: var(--shadow-lift), 0 0 0 1px rgba(255, 255, 255, .08);
+    }
   }
-  .hb { position: absolute; }
-  .hb-label-tl { left: 4.2%; top: 7%; }
-  .hb-label-tr { right: 4.2%; top: 7%; }
-  /* угловые подписи — та же микротипографика, что и у постера на фронте */
-  .hb-label-tl, .hb-label-tr {
-    font: 400 clamp(11px, 1vw, 14px)/1.45 var(--sans);
-    letter-spacing: .01em;
-  }
-  .hb-hole { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); margin-top: 0; animation: none; }
-  .hb-head   { left: 11.8%; top: 17.5%; width: 37.5%; }
-  .hb-star   { left: 12.2%; top: 21%; width: 14%; }
-  .hb-yuma   { left: 38.6%; top: 23%; width: 13%; z-index: 2; }
-  .hb-gg     { left: 78%; top: 21.5%; width: 8.5%; }
-  .hb-bub { left: 52%; top: 26.5%; width: 25%; }
-  .hb-globe  { left: 20.6%; top: 60.0%; width: 9.2%; }
-  .hb-ticket { left: 72.4%; top: 62.5%; width: 13.6%; }
-  .hb-actions { position: absolute; left: 0; right: 0; top: 81%; display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 3; }
-  /* кнопки на картоне: белый питль и тёмный текст — контраст ≥ 7:1 на #D3AC83 */
-  .flip-back .btn--primary { background: #FFFFFF; color: #1D1D1F; }
-  .flip-back .btn--primary:hover { background: #F5F5F7; }
-  .flip-back .btn--link { color: #3E2C1C; }
-  .flip-back .btn--link:hover { color: #000000; }
-  .flip-back :focus-visible { outline-color: #1D1D1F; }
-  /* reduced motion: без 3D-поворота, смена стороны мгновенно на середине */
-  .reduce-flip .flip-card.is-back .flip-front,
-  .reduce-flip .flip-card:not(.is-back) .flip-back { visibility: hidden; }
-  /* без поворота карты задняя сторона стоит «к нам» зеркалом — снимаем rotateY */
-  .reduce-flip .flip-card.is-back .flip-back { transform: none; }
-  .flip-face img { display: block; height: auto; }
-  @media (max-width: 720px) {
-    .flip-card { aspect-ratio: 3 / 4; }
-    .hb-head  { left: 2%;  top: 14%; width: 46%; }
-    .hb-star  { left: 0%;  top: 15%; width: 20%; }
-    .hb-yuma  { left: 50%; top: 10%; width: 26%; }
-    .hb-gg    { left: 80%; top: 8%;  width: 14%; }
-    .hb-bub   { left: 48%; top: 22%; width: 48%; }
-    .hb-globe { left: 8%;  top: 58%; width: 13%; }
-    .hb-ticket{ left: 56%; top: 57%; width: 26%; }
-    .hb-actions { top: 76%; gap: 12px; }
+  :root[data-theme="dark"] .flip-face {
+    box-shadow: var(--shadow-lift), 0 0 0 1px rgba(255, 255, 255, .08);
   }
 
-.flip-zone { position: relative; }
-.flip-front { background: var(--bg); display: block; padding: 0; }
-.flip-front .poster-hero { min-height: 0; height: 100%; width: 100%; border-radius: 0; box-shadow: none; padding-bottom: 24px; justify-content: flex-start; }
-.flip-front .poster-script-wrap { width: min(86%, 940px); }
-.flip-front .poster-mascot { width: 340px; }
-</style>
-<style>
+  /* ---- back: kraft package ---- */
+  .flip-back:focus { outline: none; }
+  .flip-back {
+    transform: rotateY(180deg);
+    background-color: var(--kraft);
+    background-image: url(img/hero-back/cardboard-tile.webp);
+    background-size: 825px;
+    color: var(--kraft-ink);
+    font-size: 13px;
+    line-height: 1.45;
+    /* both axes: short windows need to tighten the chat by height */
+    container-type: size;
+  }
+  .hb { position: absolute; }
+  .hb-label {
+    top: 8.2%;
+    font-size: clamp(10px, .92cqw, 12px);
+    line-height: 1.4;
+    letter-spacing: .01em;
+    color: var(--kraft-ink);
+  }
+  .hb-label-tl { left: 4.2%; }
+  .hb-label-tr { right: 4.2%; text-align: right; }
+  .flip-back .hb-hole {
+    top: 6.2%; left: 50%; transform: translateX(-50%);
+    width: 16.7%; max-width: none; margin: 0;
+    animation: none; z-index: 3;
+  }
+  .hb-head   { left: 11.8%; top: 17.5%; width: 37.5%; z-index: 1; }
+  .hb-star   { left: 12.2%; top: 21%; width: 14%; z-index: 2; }
+  .hb-yuma   { left: 37.6%; top: 22.6%; width: 12.8%; z-index: 2; }
+  .hb-gg     { left: 78%; top: 21.5%; width: 8.5%; z-index: 2; }
+  .hb-globe  { left: 20.6%; top: 60%; width: 9.2%; }
+  .hb-ticket { left: 74%; top: 68.5%; width: 12.8%; }
+
+  /* ---- chat: live text instead of an outlined SVG, so it stays
+     legible, selectable, translatable and readable by VoiceOver ---- */
+  .hb-chat {
+    position: absolute; left: 50.5%; top: 27%; width: 27%;
+    z-index: 3;
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: .45em;
+    margin: 0; padding: 0;
+    font-size: clamp(12px, 1.1cqw, 14px);
+    line-height: 1.42;
+  }
+  .hb-bubble {
+    max-width: 100%;
+    margin: 0;
+    padding: .55em .85em;
+    border-radius: 1.1em;
+    background: var(--kraft-paper);
+    color: var(--kraft-ink);
+    box-shadow: 0 1px 0 rgba(62, 44, 28, .08), 0 6px 14px rgba(62, 44, 28, .05);
+  }
+  .hb-bubble--out {
+    align-self: flex-end;
+    background: var(--kraft-blue);
+    color: #FFFFFF;
+  }
+  .hb-bubble--last { margin-top: 2em; }
+  .hb-emoji {
+    align-self: flex-end;
+    margin: .05em .45em 0 0;
+    font-size: 1.15em; line-height: 1;
+  }
+
+  .hb-actions {
+    position: absolute; left: 0; right: 0; top: 84%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; z-index: 5;
+  }
+  /* buttons on cardboard: white pill + dark text, secondary as a
+     quiet glass pill — both at least 44 px tall */
+  .flip-back .btn { min-height: 44px; touch-action: manipulation; }
+  .flip-back .btn--primary { background: #FFFFFF; color: #1D1D1F; }
+  .flip-back .btn--primary:hover { background: #F5F5F7; }
+  .flip-back .btn--primary:active { transform: scale(.98); }
+  .flip-back .btn--link {
+    padding: 11px 22px;
+    border: 1px solid var(--kraft-line);
+    background: rgba(255, 255, 255, .62);
+    color: var(--kraft-ink);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .flip-back .btn--link:hover { background: rgba(255, 255, 255, .92); color: #000; }
+  .flip-back .btn--link:active { transform: scale(.98); }
+  .flip-back :focus-visible { outline: 2px solid #1D1D1F; outline-offset: 4px; }
+  @media (prefers-contrast: more) {
+    .hb-bubble { border: 1px solid var(--kraft-line); }
+    .flip-back .btn--link { background: #FFFFFF; border-color: #3E2C1C; }
+  }
+  /* on short laptops the poster shrinks; the sticker row of the chat
+     needs the ticket's corner, so the ticket steps aside */
+  @container (max-width: 949px) {
+    .flip-back .hb-ticket { display: none; }
+  }
+
+  /* ---- flip control: explicit, keyboard-friendly alternative to
+     scrolling; also the hint that the card can turn over ---- */
+  .flip-hint {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 9px;
+    min-height: 44px; padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--pill);
+    background: color-mix(in srgb, var(--tile) 88%, transparent);
+    color: var(--ink-2);
+    font: 500 .82rem/1 var(--sans);
+    letter-spacing: -.005em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: color .2s ease, background-color .2s ease,
+                border-color .2s ease, transform .2s var(--flip-ease);
+  }
+  .flip-hint:hover { color: var(--ink); background: var(--tile-2); }
+  .flip-hint:active { transform: scale(.98); }
+  .flip-hint:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .flip-hint svg { width: 15px; height: 15px; transition: transform .55s var(--flip-ease); }
+  .flip-stage.is-back .flip-hint svg { transform: rotate(180deg); }
+
+  /* without JS the card stays on its poster and the CTA sits below it */
+  html:not(.js) .flip-hint { display: none; }
+  html:not(.js) .flip-zone { height: auto; }
+  html:not(.js) .flip-stage {
+    position: static; height: auto; min-height: 0;
+    padding: 24px 16px 32px;
+  }
+
+  /* reduced motion: no 3D turn; sides swap at the dwell point */
+  .reduce-flip .flip-card { transform: none; }
+  .reduce-flip .flip-stage:not(.is-back) .flip-back { visibility: hidden; }
+  .reduce-flip .flip-stage.is-back .flip-front { visibility: hidden; }
+  .reduce-flip .flip-stage.is-back .flip-back { visibility: visible; transform: none; }
+
+  /* arrival of the back content — quiet, one-shot, after settle */
+  @keyframes hbRise {
+    from { opacity: 0; transform: translateY(7px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .flip-stage.is-back .hb-chat > *,
+  .flip-stage.is-back .hb-actions { animation: hbRise .46s var(--flip-ease) both; }
+  .flip-stage.is-back .hb-chat > :nth-child(2) { animation-delay: .04s; }
+  .flip-stage.is-back .hb-chat > :nth-child(3) { animation-delay: .08s; }
+  .flip-stage.is-back .hb-chat > :nth-child(4) { animation-delay: .12s; }
+  .flip-stage.is-back .hb-chat > :nth-child(5) { animation-delay: .16s; }
+  .flip-stage.is-back .hb-chat > :nth-child(6) { animation-delay: .20s; }
+  .flip-stage.is-back .hb-actions { animation-delay: .24s; }
+
+  .flip-face img { display: block; height: auto; }
+
+  .flip-front { background: var(--bg); display: block; padding: 0; }
+  .flip-front .poster-hero {
+    min-height: 0; height: 100%; width: 100%;
+    border-radius: 0; box-shadow: none;
+    padding-bottom: 24px; justify-content: flex-start;
+  }
+  .flip-front .poster-script-wrap { width: min(86%, 940px); }
+  .flip-front .poster-mascot { width: 340px; }
+
+  /* The desktop poster is one fixed artwork (1180 × 834) that is
+     scaled to the card, so the approved composition survives on
+     short laptops without reflowing its parts. */
+  @media (min-width: 721px) {
+    html.js .flip-front .poster-hero {
+      position: absolute; left: 0; top: 0;
+      width: 1180px; height: 834.2px;
+      transform: scale(var(--poster-scale, 1));
+      transform-origin: 0 0;
+    }
+  }
+
+  .flip-noscript {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  }
+
   @media (max-width: 720px) {
+    .flip-stage {
+      gap: 10px;
+      padding: 12px 12px max(24px, env(safe-area-inset-bottom));
+    }
+    .flip-card {
+      width: min(90vw, calc((100svh - 230px) * 3 / 4));
+      aspect-ratio: 3 / 4;
+    }
+    html.js .flip-card {
+      width: min(90vw, calc((100svh - 230px) * 3 / 4));
+    }
+    .flip-back { font-size: 11.5px; }
+    .hb-label { top: 3.2%; font-size: 10px; }
+    .hb-label-tl { left: 4.5%; }
+    .hb-label-tr { right: 4.5%; }
+    .flip-back .hb-hole { width: 19%; top: 1.6%; }
+    .hb-head  { left: 2.5%; top: 7%; width: 38%; }
+    .hb-star  { left: .5%;  top: 8.5%; width: 17%; }
+    .hb-yuma  { left: auto; right: 5%; top: 19%; width: 29%; }
+    .hb-gg    { left: auto; right: 4%; top: 7%; width: 16%; }
+    .flip-back .hb-globe, .flip-back .hb-ticket { display: none; }
+    .hb-chat {
+      left: 5%; top: 38%; width: 90%;
+      gap: .4em;
+      font-size: clamp(11px, 3.3cqw, 12px);
+    }
+    .hb-bubble { padding: .55em .8em; }
+    .hb-bubble--last { margin-top: 1em; }
+    .hb-emoji { display: none; }
+    .hb-actions {
+      top: auto; bottom: 4.5%;
+      gap: 8px; padding-inline: 5%;
+    }
+    .flip-back .btn { font-size: 12px; padding: 11px 16px; }
+    .flip-back .btn--link { padding: 11px 12px; }
+    .flip-hint { font-size: .78rem; padding: 9px 15px; }
+  }
+
+  /* tablets and short laptop windows: the card keeps the poster
+     aspect, so the chat gets a wider column instead of stacking */
+  @media (min-width: 721px) {
+    @container (max-width: 760px) {
+      .hb-chat { left: 50.4%; top: 15%; width: 47%; font-size: 11.5px; gap: .3em; }
+      .hb-bubble { padding: .45em .65em; }
+    }
+  }
+
+  /* phones with a narrow card: tighten the chat so it never touches
+     the actions */
+  @container (max-width: 320px) {
+    .hb-yuma { top: 18%; }
+    .hb-head { width: 30%; top: 5%; }
+    .hb-chat { top: 30%; font-size: 11px; gap: .3em; }
+    .hb-bubble { padding: .5em .75em; }
+    .hb-bubble--last { margin-top: .6em; }
+    .hb-actions { bottom: 2%; padding-inline: 5%; gap: 8px; }
+  }
+  @container (max-width: 270px) {
+    .hb-head { width: 28%; top: 4%; }
+    .hb-chat { top: 28%; font-size: 10px; gap: .28em; }
+    .hb-bubble { padding: .4em .65em; }
+    .hb-bubble--last { margin-top: .5em; }
+    .flip-back .btn { font-size: 10px; padding: 10px 10px; }
+    .hb-actions { bottom: 2%; padding-inline: 4.5%; gap: 6px; }
+  }
+
+  /* short cards: the card is capped by the viewport, so the chat and
+     the buttons share its height — type follows the card and the
+     buttons sit on the bottom edge instead of a fixed 84% */
+  @media (min-width: 721px) {
+    @container (max-height: 400px) {
+      .hb-chat { top: 14%; font-size: clamp(9px, 3.15cqh, 11.5px); gap: .3em; }
+      .hb-bubble { padding: .45em .7em; }
+      .hb-bubble--last { margin-top: .5em; }
+      .hb-actions { top: auto; bottom: 2.5%; }
+      .flip-back .btn { font-size: clamp(9.5px, 3cqh, 12px); padding: 10px 12px; }
+    }
+  }
+  /* a phone card in a short window (landscape, split screen): no room
+     for the mascot next to five bubbles, so the conversation leads */
+  @media (max-width: 720px) {
+    @container (max-height: 330px) {
+      .flip-back .hb-head,
+      .flip-back .hb-star,
+      .flip-back .hb-yuma,
+      .flip-back .hb-gg { display: none; }
+      /* two 10px corner captions no longer fit side by side here, and
+         the poster already carries the same signature */
+      .flip-back .hb-label { display: none; }
+      .hb-chat { top: 8%; font-size: clamp(9px, 3.4cqh, 10px); gap: .28em; }
+      .hb-bubble { padding: .4em .62em; }
+      .hb-bubble--last { margin-top: .45em; }
+      .hb-actions { bottom: 2%; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-stage.is-back .hb-chat > *,
+    .flip-stage.is-back .hb-actions { animation: none; }
+    .flip-hint svg { transition: none; }
+  }
+
+  @media (max-width: 720px) {
+    .flip-front { container-type: inline-size; }
     .flip-front .poster-hero { min-height: 100% !important; padding-top: 12px !important; padding-bottom: 56px !important; }
     .flip-front .poster-script-wrap { width: 86% !important; }
     .flip-front .poster-mascot { width: clamp(180px, 56vw, 280px) !important; margin-top: -30px !important; }
     .flip-front .poster-slogan { width: 80% !important; margin-top: -10px !important; }
+    /* a card this narrow would stack the two corner captions over the
+       slogan's footnote: both step down a size and to the edges */
+    @container (max-width: 250px) {
+      .flip-front .poster-corner { font-size: 10px; bottom: 10px; }
+      .flip-front .poster-corner-left { left: 10px; }
+      .flip-front .poster-corner-right { right: 10px; }
+      .flip-front .poster-caption { font-size: 11px; margin-top: 8px; }
+    }
   }
 </style>
 </head>
@@ -154,10 +427,10 @@
   <!-- ============ HERO FLIP (test) ============ -->
   <section class="flip-zone" id="flipzone" aria-label="Hero с переворотом">
   <div class="flip-stage">
-    <div class="flip-card" id="flipCard">
-      <div class="flip-face flip-front">
-    <section class="poster-hero" aria-label="Get Ready — эмоциональный дизайн">
     <h1 class="sr-only">Николай Рудаков — UI/UX-дизайнер: Telegram Mini Apps и сервисы, интерфейсы которым доверяют</h1>
+    <div class="flip-card" id="flipCard">
+      <div class="flip-face flip-front" id="flipFront">
+    <section class="poster-hero" aria-label="Get Ready — эмоциональный дизайн">
   <svg class="poster-hole-svg" viewBox="0 0 240 74" aria-hidden="true" role="img" aria-label="Get Ready">
   <defs>
     <filter id="holeInner" x="-20%" y="-20%" width="140%" height="140%">
@@ -1629,10 +1902,10 @@
   <div class="poster-corner poster-corner-right">Powered by AI</div>
 </section>
       </div>
-      <div class="flip-face flip-back" aria-hidden="true" inert>
-        <span class="hb hb-label-tl">Design by human</span>
-        <span class="hb hb-label-tr">Powered by AI</span>
-        <svg class="poster-hole-svg hb-hole" viewBox="0 0 240 74" aria-hidden="true">
+      <div class="flip-face flip-back" id="flipBack" aria-hidden="true" inert tabindex="-1">
+        <span class="hb hb-label hb-label-tl">Design by human</span>
+        <span class="hb hb-label hb-label-tr">Powered by AI</span>
+        <svg class="poster-hole-svg hb hb-hole" viewBox="0 0 240 74" aria-hidden="true">
   <defs>
     <filter id="holeInnerB" x="-20%" y="-20%" width="140%" height="140%">
       <feOffset in="SourceAlpha" dx="4" dy="6" result="off"/>
@@ -1647,19 +1920,37 @@
     <path class="hole-shape" d="M120 0C128.342 0 135.862 3.52267 141.152 9.16165C147.805 16.2536 155.669 24 165.393 24H214.999C228.806 24 240 35.1929 240 49C240 62.807 228.807 73.9997 215 74H25C11.1929 74 -0.000976562 62.8071 -0.000976562 49C-0.000976562 35.193 11.1921 24.0003 24.999 24H74.6068C84.3312 24 92.1945 16.2536 98.848 9.16166C104.138 3.52267 111.658 0 120 0Z"/>
   </g>
 </svg>
-        <img class="hb hb-head" src="img/hero-back/head.webp" alt="Голова москота" width="839" height="808">
+        <img class="hb hb-head" src="img/hero-back/head.webp" alt="" width="839" height="808">
         <img class="hb hb-star" src="img/hero-back/world-star.svg" alt="" width="120" height="120">
         <img class="hb hb-yuma" src="img/hero-back/yuma-wordmark.svg" alt="" width="200" height="60">
         <img class="hb hb-gg" src="img/hero-back/gg-heart.svg" alt="" width="90" height="80">
-        <img class="hb hb-bub" src="img/hero-back/chat-bubbles.svg" role="img" width="300" height="330" aria-label="Переписка в чате: «Привет, сделаем что-нибудь классное?» — «Ты нас заинтересовал» — «Посмотрите моё портфолио, обсудим наш будущий проект»">
         <img class="hb hb-globe" src="img/hero-back/globe-v.svg" alt="" width="130" height="130">
         <img class="hb hb-ticket" src="img/hero-back/ticket-some-time.svg" alt="" width="200" height="120">
+        <div class="hb hb-chat" role="group" aria-label="Пример переписки">
+          <p class="hb-bubble hb-bubble--lead">Привет, сделаем что-нибудь классное?</p>
+          <p class="hb-bubble hb-bubble--out">Ты нас заинтересовал.</p>
+          <p class="hb-bubble hb-bubble--out">У нас есть работа, и мы ищем того, кто справится.</p>
+          <p class="hb-bubble hb-bubble--out">Может, это будешь ты?</p>
+          <span class="hb-emoji" aria-hidden="true">👇</span>
+          <p class="hb-bubble hb-bubble--last">Посмотрите моё портфолио. И если вам понравится, давайте обсудим наш будущий проект.</p>
+        </div>
         <div class="hb hb-actions">
           <a class="btn btn--primary hb-cta" href="https://t.me/bakamitai2k" rel="noopener" target="_blank">Предложить сотрудничество</a>
           <a class="btn btn--link hb-cases" href="#cases">Кейсы</a>
         </div>
       </div>
     </div>
+    <button class="flip-hint" id="flipToggle" type="button" aria-controls="flipCard">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18 3v4h-4"/><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M6 21v-4h4"/></svg>
+      <span id="flipToggleLabel">Перевернуть карточку</span>
+    </button>
+    <p class="sr-only" id="flipStatus" role="status" aria-live="polite"></p>
+    <noscript>
+      <div class="flip-noscript">
+        <a class="btn btn--primary" href="https://t.me/bakamitai2k" rel="noopener" target="_blank">Написать в Telegram</a>
+        <a class="btn btn--ghost" href="#cases">Кейсы</a>
+      </div>
+    </noscript>
   </div>
 </section>
 
@@ -1816,37 +2107,109 @@
 })();
 </script>
 <script>
-  const zone = document.getElementById('flipzone');
-  const card = document.getElementById('flipCard');
-  const back = document.querySelector('.flip-back');
-  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
-  let ticking = false;
-  function flip() {
-    const r = zone.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const total = zone.offsetHeight - vh;
-    const p = Math.min(1, Math.max(0, -r.top / total));
-    const shown = p > 0.5;
-    if (reduceMQ.matches) {
-      // без движения: сторона меняется мгновенно, без 3D-поворота
-      card.style.transform = 'none';
-      document.documentElement.classList.add('reduce-flip');
-      card.classList.toggle('is-back', shown);
-    } else {
-      document.documentElement.classList.remove('reduce-flip');
-      card.classList.remove('is-back');
-      card.style.transform = 'rotateY(' + (p * 180) + 'deg)';
-    }
-    // скрытая сторона недоступна ни клавиатуре, ни скринридеру
-    back.setAttribute('aria-hidden', shown ? 'false' : 'true');
-    back.inert = !shown;
-    ticking = false;
+// Hero flip: the section scroll turns the card, then holds it at 180°
+// while the rest of the zone scrolls, so the back can be read and its
+// links used. The button is the explicit, keyboard- and reduced-motion-
+// friendly way to turn the card without scrolling blindly.
+(function () {
+  var zone   = document.getElementById('flipzone');
+  var stage  = document.querySelector('.flip-stage');
+  var card   = document.getElementById('flipCard');
+  var front  = document.getElementById('flipFront');
+  var back   = document.getElementById('flipBack');
+  var toggle = document.getElementById('flipToggle');
+  var label  = document.getElementById('flipToggleLabel');
+  var status = document.getElementById('flipStatus');
+  if (!zone || !stage || !card || !front || !back || !toggle) return;
+
+  var root    = document.documentElement;
+  var header  = document.querySelector('.site-header');
+  var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  var TURN_AT  = 0.62;   // the card is fully turned at 62% of the zone
+  var SETTLED  = 0.995;  // angle that counts as "back is usable"
+  var BACK_Y   = 0.72;   // where the button parks when it turns the card
+  var zoneTop  = 0, total = 1, ticking = false, shown = false, angle = 0;
+
+  function measure() {
+    var r = zone.getBoundingClientRect();
+    zoneTop = r.top + window.pageYOffset;
+    total = Math.max(1, zone.offsetHeight - window.innerHeight);
+    // the front poster is a fixed 1180px artwork: scale it to the card
+    var w = card.clientWidth;
+    if (w) card.style.setProperty('--poster-scale', (w / 1180).toFixed(4));
+    // the hero starts below the sticky header + notice bar: park the
+    // stage under the header and end it at the first screen's bottom,
+    // so the card and the flip button always fit without scrolling
+    root.style.setProperty('--flip-top', (header ? header.offsetHeight : 0) + 'px');
+    root.style.setProperty('--flip-h', Math.max(0, window.innerHeight - zoneTop) + 'px');
   }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(flip); } }, { passive: true });
-  addEventListener('resize', flip);
-  // смена настройки «уменьшить движение» прямо во время сессии
-  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', flip);
-  flip();
+
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  function setShown(next) {
+    if (next === shown) return;
+    shown = next;
+    stage.classList.toggle('is-back', shown);
+    back.inert = !shown;
+    back.setAttribute('aria-hidden', shown ? 'false' : 'true');
+    front.inert = shown;
+    front.setAttribute('aria-hidden', shown ? 'true' : 'false');
+    label.textContent = shown ? 'Показать постер' : 'Перевернуть карточку';
+  }
+
+  function render() {
+    ticking = false;
+    var p = Math.min(1, Math.max(0, (window.pageYOffset - zoneTop) / total));
+    var reduce = reduceMQ.matches;
+    document.documentElement.classList.toggle('reduce-flip', reduce);
+    if (reduce) {
+      stage.style.setProperty('--flip-angle', '0deg');
+      card.classList.remove('is-live');
+      setShown(p >= .4);
+      return;
+    }
+    var a = ease(Math.min(1, p / TURN_AT)) * 180;
+    if (a !== angle) {
+      angle = a;
+      stage.style.setProperty('--flip-angle', a.toFixed(2) + 'deg');
+    }
+    card.classList.toggle('is-live', p > 0 && p < 1);
+    setShown(Math.min(1, p / TURN_AT) >= SETTLED);
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(render);
+  }
+
+  toggle.addEventListener('click', function () {
+    measure();
+    var goingBack = !shown;
+    var y = goingBack ? zoneTop + total * (reduceMQ.matches ? .45 : BACK_Y) : zoneTop;
+    window.scrollTo({ top: y, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+    status.textContent = goingBack
+      ? 'Показана обратная сторона карточки.'
+      : 'Показан постер.';
+    if (!goingBack) return;
+    // the back's text and links sit before the button in the DOM, so the
+    // button hands focus to the revealed face once it stops being inert;
+    // Tab from there reaches the CTAs (preventScroll keeps the scroll)
+    var started = performance.now();
+    (function focusBack() {
+      if (shown && !back.inert) { back.focus({ preventScroll: true }); return; }
+      if (performance.now() - started < 3000) requestAnimationFrame(focusBack);
+    })();
+  });
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', function () { measure(); render(); }, { passive: true });
+  addEventListener('orientationchange', function () { measure(); render(); });
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', render);
+
+  measure();
+  render();
+})();
 </script>
 </body>
 </html>
