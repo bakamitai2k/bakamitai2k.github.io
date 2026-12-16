@@ -116,9 +116,11 @@
   }
   .hb-label-tl { left: 4.2%; }
   .hb-label-tr { right: 4.2%; text-align: right; }
+  /* same handle as the poster: the front's artwork is 1180px wide and
+     its hole is 190px there, so the back keeps 16.1% of the card */
   .flip-back .hb-hole {
-    top: 6.2%; left: 50%; transform: translateX(-50%);
-    width: 16.7%; max-width: none; margin: 0;
+    top: 5.75%; left: 50%; transform: translateX(-50%);
+    width: 16.1%; max-width: none; margin: 0;
     animation: none; z-index: 3;
   }
   .hb-head   { left: 11.8%; top: 17.5%; width: 37.5%; z-index: 1; }
@@ -165,26 +167,16 @@
     display: flex; align-items: center; justify-content: center;
     gap: 14px; z-index: 5;
   }
-  /* buttons on cardboard: white pill + dark text, secondary as a
-     quiet glass pill — both at least 44 px tall */
-  .flip-back .btn { min-height: 44px; touch-action: manipulation; }
-  .flip-back .btn--primary { background: #FFFFFF; color: #1D1D1F; }
-  .flip-back .btn--primary:hover { background: #F5F5F7; }
-  .flip-back .btn--primary:active { transform: scale(.98); }
-  .flip-back .btn--link {
-    padding: 11px 22px;
-    border: 1px solid var(--kraft-line);
-    background: rgba(255, 255, 255, .62);
-    color: var(--kraft-ink);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
-  .flip-back .btn--link:hover { background: rgba(255, 255, 255, .92); color: #000; }
-  .flip-back .btn--link:active { transform: scale(.98); }
+  /* buttons on cardboard use the site's design system — ink primary +
+     ghost secondary; only the ghost's outline and text are warmed up
+     for the kraft surface, and both stay at least 44 px tall */
+  .flip-back .btn { min-height: 44px; touch-action: manipulation; white-space: nowrap; }
+  .flip-back .btn--ghost { border-color: var(--kraft-line); color: var(--kraft-ink); }
+  .flip-back .btn--ghost:hover { border-color: var(--kraft-ink); }
   .flip-back :focus-visible { outline: 2px solid #1D1D1F; outline-offset: 4px; }
   @media (prefers-contrast: more) {
     .hb-bubble { border: 1px solid var(--kraft-line); }
-    .flip-back .btn--link { background: #FFFFFF; border-color: #3E2C1C; }
+    .flip-back .btn--ghost { border-color: #3E2C1C; border-width: 2px; }
   }
   /* on short laptops the poster shrinks; the sticker row of the chat
      needs the ticket's corner, so the ticket steps aside */
@@ -288,7 +280,7 @@
     .hb-label { top: 3.2%; font-size: 10px; }
     .hb-label-tl { left: 4.5%; }
     .hb-label-tr { right: 4.5%; }
-    .flip-back .hb-hole { width: 19%; top: 1.6%; }
+    .flip-back .hb-hole { width: 40%; top: 4.2%; }
     .hb-head  { left: 2.5%; top: 7%; width: 38%; }
     .hb-star  { left: .5%;  top: 8.5%; width: 17%; }
     .hb-yuma  { left: auto; right: 5%; top: 19%; width: 29%; }
@@ -306,8 +298,7 @@
       top: auto; bottom: 4.5%;
       gap: 8px; padding-inline: 5%;
     }
-    .flip-back .btn { font-size: 12px; padding: 11px 16px; }
-    .flip-back .btn--link { padding: 11px 12px; }
+    .flip-back .btn { font-size: 12px; padding: 11px 14px; }
     .flip-hint { font-size: .78rem; padding: 9px 15px; }
   }
 
@@ -337,6 +328,22 @@
     .hb-bubble--last { margin-top: .5em; }
     .flip-back .btn { font-size: 10px; padding: 10px 10px; }
     .hb-actions { bottom: 2%; padding-inline: 4.5%; gap: 6px; }
+  }
+  /* on a narrow card the corner captions and the handle share one row,
+     so the captions give way instead of colliding with the cut-out */
+  @container (max-width: 330px) {
+    .hb-label { font-size: 9px; }
+    .hb-label-tl { left: 3.5%; }
+    .hb-label-tr { right: 3.5%; }
+    .flip-back .hb-hole { width: 37%; }
+  }
+  @container (max-width: 280px) {
+    .flip-back .hb-label { display: none; }
+  }
+  /* under ~250px the two pills no longer fit on one row and would be
+     clipped by the card: the primary action carries the row alone */
+  @container (max-width: 250px) {
+    .flip-back .hb-cases { display: none; }
   }
 
   /* short cards: the card is capped by the viewport, so the chat and
@@ -1905,18 +1912,11 @@
       <div class="flip-face flip-back" id="flipBack" aria-hidden="true" inert tabindex="-1">
         <span class="hb hb-label hb-label-tl">Design by human</span>
         <span class="hb hb-label hb-label-tr">Powered by AI</span>
-        <svg class="poster-hole-svg hb hb-hole" viewBox="0 0 240 74" aria-hidden="true">
-  <defs>
-    <filter id="holeInnerB" x="-20%" y="-20%" width="140%" height="140%">
-      <feOffset in="SourceAlpha" dx="4" dy="6" result="off"/>
-      <feGaussianBlur in="off" stdDeviation="3" result="blur"/>
-      <feComposite in="blur" in2="SourceAlpha" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="ring"/>
-      <feFlood class="hole-flood" flood-opacity="0.55" result="col"/>
-      <feComposite in="col" in2="ring" operator="in" result="shade"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
-    </filter>
-  </defs>
-  <g filter="url(#holeInnerB)">
+        <!-- the same cut-out as the poster: shared geometry and the
+             front's #holeInner filter, so the handle reads identically
+             on both sides (fill = page background, inner shade) -->
+        <svg class="poster-hole-svg hb hb-hole" viewBox="0 0 240 74" aria-hidden="true" focusable="false">
+  <g filter="url(#holeInner)">
     <path class="hole-shape" d="M120 0C128.342 0 135.862 3.52267 141.152 9.16165C147.805 16.2536 155.669 24 165.393 24H214.999C228.806 24 240 35.1929 240 49C240 62.807 228.807 73.9997 215 74H25C11.1929 74 -0.000976562 62.8071 -0.000976562 49C-0.000976562 35.193 11.1921 24.0003 24.999 24H74.6068C84.3312 24 92.1945 16.2536 98.848 9.16166C104.138 3.52267 111.658 0 120 0Z"/>
   </g>
 </svg>
@@ -1936,7 +1936,7 @@
         </div>
         <div class="hb hb-actions">
           <a class="btn btn--primary hb-cta" href="https://t.me/bakamitai2k" rel="noopener" target="_blank">Предложить сотрудничество</a>
-          <a class="btn btn--link hb-cases" href="#cases">Кейсы</a>
+          <a class="btn btn--ghost hb-cases" href="#cases">Кейсы</a>
         </div>
       </div>
     </div>
